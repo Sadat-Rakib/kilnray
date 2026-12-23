@@ -77,7 +77,7 @@ def editable(path):
         header = f.read(20)
         if len(header) < 20 or header[:4] != b"glTF":
             return True  # let recipe() say what is wrong
-        return b'"prismaStudio"' in f.read(struct.unpack_from("<I", header, 12)[0])
+        return b'"kilnrayStudio"' in f.read(struct.unpack_from("<I", header, 12)[0])
 
 
 def recipe(path):
@@ -97,10 +97,10 @@ def recipe(path):
         require(
             isinstance(doc, dict)
             and isinstance(doc.get("extras"), dict)
-            and "prismaStudio" in doc["extras"],
-            "expected an editable Prisma Studio GLB",
+            and "kilnrayStudio" in doc["extras"],
+            "expected an editable Kilnray Studio GLB",
         )
-        info = doc["extras"]["prismaStudio"]
+        info = doc["extras"]["kilnrayStudio"]
         fields(info, "source pose checksum")
         checksum = info.pop("checksum")
         require(
@@ -313,7 +313,7 @@ def glb(model, mesh, bake=None, *, poses=None, times_s=None):
         if node.parent:
             nodes[indexes[node.parent]].setdefault("children", []).append(i)
     doc = dict(
-        asset=dict(version="2.0", generator="Prisma Studio"),
+        asset=dict(version="2.0", generator="Kilnray Studio"),
         scene=0,
         scenes=[dict(nodes=roots)],
         nodes=nodes,
@@ -335,7 +335,7 @@ def glb(model, mesh, bake=None, *, poses=None, times_s=None):
     # A matching pose must not change the recipe digest just because of that.
     pose = int(model.time) if model.time == int(model.time) else model.time
     info = dict(source=model.data, pose=pose)
-    doc["extras"] = {"prismaStudio": info}
+    doc["extras"] = {"kilnrayStudio": info}
     digest = sha256(compact(doc))
     digest.update(buf)
     info["checksum"] = digest.hexdigest()
@@ -356,7 +356,7 @@ def glb(model, mesh, bake=None, *, poses=None, times_s=None):
 
 
 def obj(model, mesh):
-    lines = ["# Prisma Studio | metres, Y up"]
+    lines = ["# Kilnray Studio | metres, Y up"]
     offset = 1
     for i, node in enumerate(model.objects):
         p, q = model.world[node.name]

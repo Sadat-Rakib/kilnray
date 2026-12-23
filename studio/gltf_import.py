@@ -1,4 +1,4 @@
-"""Generic glTF 2.0 / GLB importer for Prisma Engine v2 (Python 3.9+ stdlib only).
+"""Generic glTF 2.0 / GLB importer for Kilnray Engine v2 (Python 3.9+ stdlib only).
 
 Supports:
 - .glb binary containers (header + JSON + BIN chunks) and .gltf JSON (external .bin + base64 data URIs).
@@ -79,7 +79,7 @@ TYPE_COUNTS: dict[str, int] = {
     "MAT4": 16,
 }
 
-# TextureFormat / ColorSpace / WrapMode / FilterMode matching include/prisma/scene_ir.hpp.
+# TextureFormat / ColorSpace / WrapMode / FilterMode matching include/kilnray/scene_ir.hpp.
 TEX_FORMAT_RGB8 = 0
 TEX_FORMAT_RGBA8 = 1
 TEX_FORMAT_F32 = 2
@@ -135,7 +135,7 @@ def _identity_mat4() -> list[float]:
 
 
 def _mat4_mul(a: list[float], b: list[float]) -> list[float]:
-    """Column-major 4x4 matrix multiply (matching glTF 2.0 and prisma::scene::Mat4)."""
+    """Column-major 4x4 matrix multiply (matching glTF 2.0 and kilnray::scene::Mat4)."""
     out = [0.0] * 16
     for c in range(4):
         bc0, bc1, bc2, bc3 = b[c * 4], b[c * 4 + 1], b[c * 4 + 2], b[c * 4 + 3]
@@ -1969,7 +1969,7 @@ def load_gltf(path: str | Path, flat_normals: bool = False) -> SceneIR:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Import glTF 2.0 / GLB into Prisma PRMW v1 wire stream.")
+    parser = argparse.ArgumentParser(description="Import glTF 2.0 / GLB into Kilnray PRMW v1 wire stream.")
     parser.add_argument("input", help="Path to .gltf or .glb file")
     parser.add_argument("--wire", help="Write PRMW v1 binary wire stream to this path")
     parser.add_argument("--summary", help="Write JSON summary to this path (default: stdout)")

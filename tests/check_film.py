@@ -1,4 +1,4 @@
-"""Verification harness for Prisma Engine v2 Wave 1 film-reconstruction pillar.
+"""Verification harness for Kilnray Engine v2 Wave 1 film-reconstruction pillar.
 
 Checks:
 1. Standalone header-only C++20 compilation of exr.hpp and reconstruct.hpp.
@@ -20,8 +20,8 @@ TEST_BIN = ROOT / "build" / "test-film"
 BENCH_BIN = ROOT / "build" / "bench-temporal"
 
 HEADERS = [
-    "prisma/exr.hpp",
-    "prisma/reconstruct.hpp",
+    "kilnray/exr.hpp",
+    "kilnray/reconstruct.hpp",
 ]
 
 EXPECTED_CHANNELS = [

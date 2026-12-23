@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prisma Studio editor: local bridge server (Python stdlib only).
+"""Kilnray Studio editor: local bridge server (Python stdlib only).
 
 Serves the browser editor, the WebGPU runtime modules and a JSON API backed by
 one persistent build/studio worker. Binds to 127.0.0.1 only.
@@ -44,12 +44,12 @@ MAX_BODY = 48 << 20
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "PrismaEditor/1"
+    server_version = "KilnrayEditor/1"
     protocol_version = "HTTP/1.1"
 
     # quiet access log; errors still go to stderr
     def log_message(self, fmt, *args):
-        if os.environ.get("PRISMA_EDITOR_LOG"):
+        if os.environ.get("KILNRAY_EDITOR_LOG"):
             sys.stderr.write("%s %s\n" % (self.address_string(), fmt % args))
 
     @property
@@ -228,7 +228,7 @@ class Server(ThreadingHTTPServer):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Prisma Studio interactive editor (local only)")
+    parser = argparse.ArgumentParser(description="Kilnray Studio interactive editor (local only)")
     parser.add_argument("--host", default="127.0.0.1", help="127.0.0.1 or localhost only")
     parser.add_argument("--port", type=int, default=8765, help="0 picks a free port")
     parser.add_argument("--scene", default=DEFAULT_SCENE, help="repository-relative scene to open")

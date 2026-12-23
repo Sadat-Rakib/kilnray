@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Reproducible Prisma WebGPU (Phase A PBR raster + Phase B progressive path tracer)
+// Reproducible Kilnray WebGPU (Phase A PBR raster + Phase B progressive path tracer)
 // vs Three.js benchmark harness on the same synthetic instanced scene, resolution, and adapter.
 // Never fabricates GPU or Three.js timings: labels software adapters and missing packages honestly.
 
@@ -68,7 +68,7 @@ function probeLocalModule(anchorPath, name) {
   }
 }
 
-async function runPrismaBench(cfg, scene, hasNodeDawn, chromeBin) {
+async function runKilnrayBench(cfg, scene, hasNodeDawn, chromeBin) {
   if (!hasNodeDawn && !chromeBin) {
     return {
       status: 'skipped_no_adapter',
@@ -192,7 +192,7 @@ async function runThreeBench(cfg, threeProbe) {
     adapter_name: null,
     is_software_adapter: null,
     timing_valid_for_hardware: false,
-    note: 'Run in Playwright Chromium with the same WebGPU/WebGL2 adapter to time Three.js InstancedMesh PBR against Prisma.',
+    note: 'Run in Playwright Chromium with the same WebGPU/WebGL2 adapter to time Three.js InstancedMesh PBR against Kilnray.',
   };
 }
 
@@ -208,11 +208,11 @@ async function main() {
   const playwrightProbe = probeLocalModule(join(REPO_ROOT, 'package.json'), 'playwright');
   const chromeBin = findChromeBinary();
 
-  let prismaResult;
+  let kilnrayResult;
   try {
-    prismaResult = await runPrismaBench(cfg, scene, dawnProbe.available, chromeBin);
+    kilnrayResult = await runKilnrayBench(cfg, scene, dawnProbe.available, chromeBin);
   } catch (err) {
-    prismaResult = {
+    kilnrayResult = {
       status: 'error',
       error: err.message || String(err),
       load_ms: null,
@@ -229,16 +229,16 @@ async function main() {
   const threeResult = await runThreeBench(cfg, threeProbe);
 
   let mode = 'harness_validation_no_adapter';
-  if (prismaResult.status === 'hardware_measured' && threeResult.status === 'hardware_measured') {
+  if (kilnrayResult.status === 'hardware_measured' && threeResult.status === 'hardware_measured') {
     mode = 'hardware_webgpu_paired';
-  } else if (prismaResult.status === 'software_validation') {
+  } else if (kilnrayResult.status === 'software_validation') {
     mode = 'software_validation';
-  } else if (prismaResult.status === 'hardware_measured') {
-    mode = 'hardware_webgpu_prisma_only';
+  } else if (kilnrayResult.status === 'hardware_measured') {
+    mode = 'hardware_webgpu_kilnray_only';
   }
 
   const report = {
-    schema: 'prisma.webgpu.benchmark.v1',
+    schema: 'kilnray.webgpu.benchmark.v1',
     timestamp: new Date().toISOString(),
     mode,
     config: {
@@ -263,10 +263,10 @@ async function main() {
       ...mirror.stats(),
       pack_and_bvh_ms: packMs,
     },
-    adapter_name: prismaResult.adapter_name,
-    is_software_adapter: prismaResult.is_software_adapter,
-    timing_valid_for_hardware: Boolean(prismaResult.timing_valid_for_hardware && threeResult.timing_valid_for_hardware),
-    prisma_webgpu: prismaResult,
+    adapter_name: kilnrayResult.adapter_name,
+    is_software_adapter: kilnrayResult.is_software_adapter,
+    timing_valid_for_hardware: Boolean(kilnrayResult.timing_valid_for_hardware && threeResult.timing_valid_for_hardware),
+    kilnray_webgpu: kilnrayResult,
     three_js: threeResult,
   };
 

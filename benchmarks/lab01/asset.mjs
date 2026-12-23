@@ -9,7 +9,7 @@ function exportModel(id) {
     size = 0,
     mesh = [],
     doc = {
-      asset: { version: "2.0", generator: "Prisma Lab" },
+      asset: { version: "2.0", generator: "Kilnray Lab" },
       scene: 0,
       scenes: [{ nodes: [0] }],
       nodes: [{ mesh: 0 }],

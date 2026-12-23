@@ -1,7 +1,7 @@
-#include <prisma/aov.hpp>
-#include <prisma/gpu_abi.hpp>
-#include <prisma/scene_ir.hpp>
-#include <prisma/wire.hpp>
+#include <kilnray/aov.hpp>
+#include <kilnray/gpu_abi.hpp>
+#include <kilnray/scene_ir.hpp>
+#include <kilnray/wire.hpp>
 #include <cassert>
 #include <cmath>
 #include <cstring>
@@ -12,8 +12,8 @@
 #include <string>
 #include <vector>
 
-using namespace prisma;
-using namespace prisma::scene;
+using namespace kilnray;
+using namespace kilnray::scene;
 
 static bool approx(float a, float b, float tol = 1e-5f) { return std::abs(a - b) <= tol; }
 
@@ -273,7 +273,7 @@ static void test_camera_light_texture_animation_curves() {
 }
 
 static void test_film_and_aovs() {
-  using namespace prisma::aov;
+  using namespace kilnray::aov;
   // Unclamped linear mode (max_sample_luminance <= 0.f) preserves HDR values > 10.
   FilmConfig cfg;
   cfg.width = 4;
@@ -420,7 +420,7 @@ static void test_gpu_abi_packing() {
 }
 
 static void test_wire_protocol() {
-  using namespace prisma::wire;
+  using namespace kilnray::wire;
   SceneSyncPayload sync{42ull, dirtyBit(DirtyFlag::Transform) | dirtyBit(DirtyFlag::Material), 0u};
   auto bytes = encode_frame(Opcode::SceneSync, 0u, pack_pod(sync), kFlagIncremental);
   assert(bytes.size() == sizeof(FrameHeader) + sizeof(SceneSyncPayload));
@@ -460,7 +460,7 @@ static void test_wire_protocol() {
 }
 
 static int write_wire_fixture(const std::string &path) {
-  using namespace prisma::wire;
+  using namespace kilnray::wire;
   std::ofstream out(path, std::ios::binary);
   if (!out)
     return 2;
@@ -485,7 +485,7 @@ static int write_wire_fixture(const std::string &path) {
 }
 
 static int read_wire_fixture(const std::string &path) {
-  using namespace prisma::wire;
+  using namespace kilnray::wire;
   std::ifstream in(path, std::ios::binary);
   if (!in)
     return 2;

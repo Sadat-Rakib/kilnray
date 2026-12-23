@@ -18,7 +18,7 @@ round-trip glTF 2.0 GLB export without modifying any frozen Wave 0 contracts.
   - Decodes embedded/external PNG (stdlib `zlib` + filters 0..4, bit depths 8/16) and PPM
     (`P3`/`P6`), parses JPEG dimensions (`SOF0`/`SOF1`/`SOF2`) with raw encoded passthrough,
     sampler wrap/filter, and `KHR_texture_transform`.
-  - Maps PBR materials to OpenPBR (`prisma::scene::Material`): `pbrMetallicRoughness`,
+  - Maps PBR materials to OpenPBR (`kilnray::scene::Material`): `pbrMetallicRoughness`,
     `normalTexture` (`scale`), `emissiveFactor`, `alphaMode`/`alphaCutoff`, `doubleSided`,
     `KHR_materials_ior`, `KHR_materials_transmission`, `KHR_materials_volume`,
     `KHR_materials_clearcoat`, `KHR_materials_sheen`, `KHR_materials_anisotropy`,
@@ -33,9 +33,9 @@ round-trip glTF 2.0 GLB export without modifying any frozen Wave 0 contracts.
   - Exports `SceneIR` back to valid glTF 2.0 `.glb` preserving shared meshes/instances,
     OpenPBR materials + `KHR_materials_*` extensions, embedded textures, cameras, skeletons,
     and animations (`STEP`, `LINEAR`, `CUBICSPLINE`).
-- `include/prisma/wire_scene.hpp` (standalone header-only C++20, namespace `prisma::wire`):
+- `include/kilnray/wire_scene.hpp` (standalone header-only C++20, namespace `kilnray::wire`):
   - Zero external dependencies; compiles with `-std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic`.
-  - Uses existing `PRMW` v1 opcodes from frozen `include/prisma/wire.hpp` and `studio/wire.py`
+  - Uses existing `PRMW` v1 opcodes from frozen `include/kilnray/wire.hpp` and `studio/wire.py`
     (sub-tagged `PWS1` in `Hello`, `GMET`/`GSKN`/`GMRP` in `GeometryCurves`, `MAT1` in
     `MaterialBatch`, `SKL1`/`INS1`/`ANM1` in `InstanceBatch`, `CAM1` in `CameraState`, `LGT1` in
     `LightBatch`).
@@ -73,8 +73,8 @@ python3 studio/gltf_export_ir.py input.gltf roundtrip.glb
 make check-assets
 ```
 
-Runs standalone compilation of `include/prisma/wire_scene.hpp`, end-to-end
-`Python import -> PRMW v1 wire -> C++ wire_scene.hpp -> prisma::scene::Scene` checks across 11
+Runs standalone compilation of `include/kilnray/wire_scene.hpp`, end-to-end
+`Python import -> PRMW v1 wire -> C++ wire_scene.hpp -> kilnray::scene::Scene` checks across 11
 official Khronos glTF Sample Assets (see `tests/fixtures/gltf/SOURCES.md`), OBJ+MTL round-trip,
 synthetic `TRIANGLE_STRIP`/`TRIANGLE_FAN`/`KHR_materials_sheen`/`KHR_materials_anisotropy`/
 `KHR_texture_transform`/camera tests, structural GLB validation (plus official Khronos

@@ -1,5 +1,5 @@
 {
-  "name": "prisma-berry-pop",
+  "name": "kilnray-berry-pop",
   "private": true,
   "type": "module",
   "dependencies": { "three": "0.180.0" }

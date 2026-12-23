@@ -1,9 +1,9 @@
-#include <prisma/photoreal.hpp>
+#include <kilnray/photoreal.hpp>
 #include <cassert>
 #include <iostream>
 
-using namespace prisma;
-using namespace prisma::photo;
+using namespace kilnray;
+using namespace kilnray::photo;
 
 static void panorama() {
   std::string header = "#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 4 +X 8\n";

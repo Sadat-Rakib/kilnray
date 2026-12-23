@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "prisma"
+CLI = ROOT / "kilnray"
 SCENE = ROOT / "benchmarks/espresso/espresso.json"
 
 

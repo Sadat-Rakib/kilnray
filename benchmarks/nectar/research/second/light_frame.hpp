@@ -1,8 +1,8 @@
 #pragma once
-#include <prisma/studio.hpp>
+#include <kilnray/studio.hpp>
 
 namespace lab {
-using namespace prisma;
+using namespace kilnray;
 // An absolute pose of the whole light rig, never of the fruit/camera. Restore
 // the original panel data first so dragging back to 0 has no numerical drift.
 struct LightFrame {

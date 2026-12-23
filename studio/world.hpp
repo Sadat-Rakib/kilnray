@@ -1,9 +1,9 @@
 #pragma once
-#include <prisma/render.hpp>
+#include <kilnray/render.hpp>
 #include <memory>
 
 namespace workbench {
-using namespace prisma;
+using namespace kilnray;
 
 // Affine placement of a shape. Studio parts are rigid; imported nodes may also
 // scale, shear or mirror. Shapes are in mm and the world is in dm.

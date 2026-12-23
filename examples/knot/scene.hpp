@@ -1,8 +1,8 @@
 #pragma once
-#include <prisma/studio.hpp>
+#include <kilnray/studio.hpp>
 
 namespace trefoil {
-using namespace prisma;
+using namespace kilnray;
 inline V curve(float t) {
   return {sinf(t) + 2 * sinf(2 * t), cosf(t) - 2 * cosf(2 * t), -sinf(3 * t)};
 }

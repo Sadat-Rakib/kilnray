@@ -20,7 +20,7 @@ const cases = [
 ];
 
 function pack([name, subject, caption, yaw = 14, marine = 0, aperture = 0]) {
-  const dir = mkdtempSync(join(tmpdir(), 'prisma-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kilnray-'));
   try {
     const knot = subject === 'knot';
     const [width, spp] = knot ? [512, 8] : [256, 32];

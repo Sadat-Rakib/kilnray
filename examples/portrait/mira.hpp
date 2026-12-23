@@ -1,9 +1,9 @@
 #pragma once
-#include <prisma/portrait.hpp>
+#include <kilnray/portrait.hpp>
 
 namespace mira {
-using namespace prisma;
-using namespace prisma::portrait;
+using namespace kilnray;
+using namespace kilnray::portrait;
 // All landmarks belong to this example, in pixels of the 1254-square chart.
 // The back of each section and the unobserved depths are estimates.
 constexpr Section head[] = {

@@ -1,6 +1,6 @@
 # A perspective render in C++20
 
-[Prisma](../README.md) · [Runnable example](../benchmarks/atelier/main.cpp) · [Atelier measurements](../benchmarks/atelier/README.md)
+[Kilnray](../README.md) · [Runnable example](../benchmarks/atelier/main.cpp) · [Atelier measurements](../benchmarks/atelier/README.md)
 
 Use this path when the scene needs a lens or a transparent solid. The original
 orthographic `render` and `Studio` path still drives Knot and Berry POP. A
@@ -13,11 +13,11 @@ vertex normals. Build once after geometry changes. Move the camera instead
 of transforming every vertex and rebuilding the BVH for every frame.
 
 ```cpp
-#include <prisma/optics.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/optics.hpp>
+#include <kilnray/render.hpp>
 
-void photograph(prisma::Mesh& mesh) {
-  using namespace prisma;
+void photograph(kilnray::Mesh& mesh) {
+  using namespace kilnray;
   mesh.build();
   const int width = 320;
   Lens camera({0, 1, 7}, {0, 1, 0}, 32, .03f);
@@ -69,7 +69,7 @@ by original face order after building the BVH.
 ## Know the limits
 
 Transport assumes normalized rays. Keep features large compared with
-`prisma::eps` (0.00007 scene units). The default is 12 steps per path and
+`kilnray::eps` (0.00007 scene units). The default is 12 steps per path and
 one level of secondary reflection. Total internal reflection stays on the
 same path. Very weak branches (reflectance ≤ 0.0005), remaining energy at
 the depth limit and branches beyond the split budget are dropped. More

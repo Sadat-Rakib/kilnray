@@ -1,6 +1,6 @@
 # Third-party material
 
-Prisma's own source, documentation and renders are licensed under
+Kilnray's own source, documentation and renders are licensed under
 [Apache 2.0](LICENSE). The files below are redistributed in this repository
 under their own terms.
 
@@ -9,6 +9,12 @@ under their own terms.
 | File | Author | License |
 | :--- | :--- | :--- |
 | [`benchmarks/espresso/photo/studio.hdr`](benchmarks/espresso/photo/studio.hdr), unmodified [Brown Photostudio 02](https://polyhaven.com/a/brown_photostudio_02) | Sergej Majboroda, Poly Haven | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+The landing page [`site/index.html`](site/index.html) embeds
+[Sometype Mono](https://fonts.google.com/specimen/Sometype+Mono) under the
+[SIL Open Font License 1.1](https://openfontlicense.org/). It loads its CRT
+videos, screen still and computer model from their original hosts; those files are not
+part of this repository and Apache 2.0 does not cover them.
 
 The test models in [`tests/fixtures/gltf/`](tests/fixtures/gltf/SOURCES.md) are
 unmodified copies from the
@@ -31,7 +37,7 @@ Those marks belong to Cesium and the Khronos Group. No license here covers them.
 [`studio/vendor/stb_image.h`](studio/vendor/stb_image.h) is
 [stb_image](https://github.com/nothings/stb) v2.34 by Sean Barrett and
 contributors, commit `1da9ade1e66195252114f5da497f244704a6c58d`, under MIT or
-public domain, as stated at its end. One change, marked `Prisma:` in the file: a
+public domain, as stated at its end. One change, marked `Kilnray:` in the file: a
 JPEG scan that ends early is completed with zeros instead of failing.
 
 The display curves in [`studio/look.hpp`](studio/look.hpp) are C++ adaptations of:
@@ -76,4 +82,4 @@ Espresso viewers embed Three.js and keep its MIT license notice.
 ## Adding material
 
 List every new third-party file here with its source, author and license, in
-the same pull request. Do not copy GPL code into Prisma.
+the same pull request. Do not copy GPL code into Kilnray.

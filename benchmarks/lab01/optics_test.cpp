@@ -1,7 +1,7 @@
 #include <cassert>
 #include <iostream>
-#include <prisma/dispersion.hpp>
-using namespace prisma;
+#include <kilnray/dispersion.hpp>
+using namespace kilnray;
 int main() {
   Mesh m;
   for (int i = 0; i < 2; i++) {

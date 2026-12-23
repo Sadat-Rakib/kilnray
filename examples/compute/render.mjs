@@ -103,6 +103,6 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error('Prisma:', error.message);
+  console.error('Kilnray:', error.message);
   process.exitCode = 1;
 });

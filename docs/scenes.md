@@ -3,7 +3,7 @@
 [Setup](setup.md) · [Triangle source](../examples/triangle/main.cpp) · [Berry POP source](../examples/berry-pop/main.cpp)
 
 Start with one solid triangle. This example uses only standard C++ and the
-top-level Prisma headers. From the repository root:
+top-level Kilnray headers. From the repository root:
 
 ```sh
 mkdir -p build
@@ -16,10 +16,10 @@ on a dark blue background, 256 × 256 pixels.
 
 ![Expected output: coral triangle centered on a dark blue square](triangle.png)
 
-To embed Prisma in another
+To embed Kilnray in another
 project, add this repository's `include/` directory to your include path,
 keep the C++20, thread and floating-point flags above, and include
-`<prisma/render.hpp>`. No library link step is required beyond the thread runtime.
+`<kilnray/render.hpp>`. No library link step is required beyond the thread runtime.
 
 ## From vertices to pixels
 
@@ -70,8 +70,8 @@ and render a full turn under fixed lights. The same `Mesh`, `Studio` and
 | Task | Source |
 | --- | --- |
 | Follow a complete scene from mesh to image | [Berry POP](../examples/berry-pop/main.cpp) |
-| Understand vectors, optics and deterministic sampling | [math.hpp](../include/prisma/math.hpp) |
-| Build a bounding volume hierarchy (BVH) and trace rays | [mesh.hpp](../include/prisma/mesh.hpp) |
-| Export a triangle mesh | [obj.hpp](../include/prisma/obj.hpp) |
-| Change area lights, occlusion, reflections and gel transmission | [studio.hpp](../include/prisma/studio.hpp) |
-| Follow the orthographic camera, thread pool and PPM output | [render.hpp](../include/prisma/render.hpp) |
+| Understand vectors, optics and deterministic sampling | [math.hpp](../include/kilnray/math.hpp) |
+| Build a bounding volume hierarchy (BVH) and trace rays | [mesh.hpp](../include/kilnray/mesh.hpp) |
+| Export a triangle mesh | [obj.hpp](../include/kilnray/obj.hpp) |
+| Change area lights, occlusion, reflections and gel transmission | [studio.hpp](../include/kilnray/studio.hpp) |
+| Follow the orthographic camera, thread pool and PPM output | [render.hpp](../include/kilnray/render.hpp) |

@@ -1,8 +1,8 @@
-// Prisma Engine v2 Phase A interactive instanced PBR rasterizer.
+// Kilnray Engine v2 Phase A interactive instanced PBR rasterizer.
 // Exact ABI counterpart: examples/compute/scene_abi.wgsl (ABI version 1).
 // Supports OpenPBR base/metal/rough/clearcoat/sheen/emission + optional InstanceId picking MRT.
 
-const PRISMA_ABI_VERSION: u32 = 1u;
+const KILNRAY_ABI_VERSION: u32 = 1u;
 const PI: f32 = 3.14159265359;
 
 // 288 bytes (18 x 16)

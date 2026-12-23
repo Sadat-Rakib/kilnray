@@ -2,9 +2,9 @@
 #include <chrono>
 #include <cstdio>
 #include <cstring>
-#include <prisma/sphere_depth.hpp>
+#include <kilnray/sphere_depth.hpp>
 using Clock = std::chrono::steady_clock;
-using prisma::Sphere;
+using kilnray::Sphere;
 int main() {
   std::vector<Sphere> balls;
   for (int i = 0; i < 89; ++i) {
@@ -34,7 +34,7 @@ int main() {
     auto boxes = [&] {
       auto t = Clock::now();
       std::fill(b.begin(), b.end(), -1.);
-      prisma::sphereDepth(balls, b, 384, 384, f * .125);
+      kilnray::sphereDepth(balls, b, 384, 384, f * .125);
       return std::chrono::duration<double, std::milli>(Clock::now() - t).count();
     };
     double t1, t2;
@@ -50,7 +50,7 @@ int main() {
   }
   bool rejected = false;
   try {
-    prisma::sphereDepth(balls, b, 0, 1);
+    kilnray::sphereDepth(balls, b, 0, 1);
   } catch (const std::invalid_argument &) {
     rejected = true;
   }

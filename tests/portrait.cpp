@@ -1,9 +1,9 @@
-#include <prisma/portrait.hpp>
+#include <kilnray/portrait.hpp>
 #include <cassert>
 #include <iostream>
 
-using namespace prisma;
-using namespace prisma::portrait;
+using namespace kilnray;
+using namespace kilnray::portrait;
 
 template <class F> void rejects(F f) {
   try {

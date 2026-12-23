@@ -1,9 +1,9 @@
 #pragma once
-#include <prisma/photoreal.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/photoreal.hpp>
+#include <kilnray/render.hpp>
 
 namespace workbench {
-using namespace prisma;
+using namespace kilnray;
 // Scene-linear light to display bytes. Curve 0 is the original per-channel
 // ACES fit. AgX (Troy Sobotka; polynomial by Benjamin Wrensch, MIT) desaturates
 // highlights like film. Neutral is the Khronos PBR Neutral operator, made so

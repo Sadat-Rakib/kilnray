@@ -181,6 +181,6 @@ mesh eviction and replay, camera and keyframe export, stale versions and GLB dow
 - The Studio CPU renderer has no sheen, thin film, subsurface, emission or
   coat roughness; those fields only change the WebGPU PBR view.
 - The viewport loads every distinct mesh into the browser, so a scene with
-  millions of distinct triangles is better reviewed with `./prisma render`.
+  millions of distinct triangles is better reviewed with `./kilnray render`.
 - Undo does not move the playhead; keyframe edits are undoable.
 - One editor session per server: all tabs share the same worker and history.

@@ -1,13 +1,13 @@
 # WebGPU Persistent Runtime (`webgpu-runtime`)
 
-This document describes Wave 1 pillar `engine/webgpu-runtime` for Prisma Engine v2.
+This document describes Wave 1 pillar `engine/webgpu-runtime` for Kilnray Engine v2.
 
 ## Architecture
 
 1. **Shared Binary ABI v1 (`runtime/webgpu/scene_pack.mjs`)**
-   - Exact little-endian packing matching `include/prisma/gpu_abi.hpp`:
+   - Exact little-endian packing matching `include/kilnray/gpu_abi.hpp`:
      `GpuInstance` (288 B), `GpuMaterial` (208 B including `surface_scales.normal_scale` and signed `int32` `transmission_priority` bitcast at offset 188), `GpuLight` (80 B), `GpuCamera` (112 B), `GpuFilmHeader` (64 B including 64-bit `sample_count_total`), `GpuBvhHeader` (64 B), and `GpuBvhNode` (32 B).
-   - `PRMW` v1 binary wire framing with IEEE 802.3 CRC-32 matching `studio/wire.py` and `include/prisma/wire.hpp`.
+   - `PRMW` v1 binary wire framing with IEEE 802.3 CRC-32 matching `studio/wire.py` and `include/kilnray/wire.hpp`.
    - `DirtyRangeTracker` coalesces dirty element slots into minimal contiguous `{ offsetBytes, data }` patches for partial `queue.writeBuffer` uploads.
    - Flat stackless TLAS/BLAS BVH builder using preorder subtree skip links matching `examples/compute/common.wgsl`. `refitTlasOnly()` rebuilds only TLAS bytes at offset 0 without touching BLAS nodes.
 

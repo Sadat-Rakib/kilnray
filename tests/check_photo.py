@@ -8,7 +8,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "benchmarks/espresso/espresso.json"
 HDR = SOURCE.parent / "photo/studio.hdr"
-CLI = ROOT / "prisma"
+CLI = ROOT / "kilnray"
 
 
 def check(folder, worker):

@@ -12,12 +12,12 @@
       "benchmarks/atelier/measure.py": "782db259477bb76df33b043da1287232d453bc071d12077e76bc13e2efddc3ea",
       "benchmarks/atelier/models.hpp": "a282dfa2bd80ad6f357ec64a378c7676a7b0176f1d20f263e806d7d44a327e0b",
       "benchmarks/atelier/studio.hpp": "31edf05f8dd6a17997dd9699db482f77bc607c8cd8ebcf1e05016dc42a620d41",
-      "include/prisma/math.hpp": "9aba1d75fd247488bb7f2dce16406387fc16ff118b1e431388e0b0885652ff3e",
-      "include/prisma/mesh.hpp": "691749ee7b2e1fa782a8f511d904bca2f20791791d502d545dd1473bda0a5b79",
-      "include/prisma/obj.hpp": "050125b14bbe4581f9489725f67114abd17e7ac9437ba743a6e5fa4110b99f22",
-      "include/prisma/optics.hpp": "7ca365e89e5f272e96db5525ae6b5e7351edb07765f913c6e5885493460fbc57",
-      "include/prisma/render.hpp": "ca1069bf2d4724a125783713e8ea7c3bb161075fa78d609bc2db8afd9210da4a",
-      "include/prisma/studio.hpp": "a42f58957d8bb7cc645c46c1b2c87aa461f5956755ab308503bb7ec258e723a1"
+      "include/kilnray/math.hpp": "9aba1d75fd247488bb7f2dce16406387fc16ff118b1e431388e0b0885652ff3e",
+      "include/kilnray/mesh.hpp": "691749ee7b2e1fa782a8f511d904bca2f20791791d502d545dd1473bda0a5b79",
+      "include/kilnray/obj.hpp": "050125b14bbe4581f9489725f67114abd17e7ac9437ba743a6e5fa4110b99f22",
+      "include/kilnray/optics.hpp": "7ca365e89e5f272e96db5525ae6b5e7351edb07765f913c6e5885493460fbc57",
+      "include/kilnray/render.hpp": "ca1069bf2d4724a125783713e8ea7c3bb161075fa78d609bc2db8afd9210da4a",
+      "include/kilnray/studio.hpp": "a42f58957d8bb7cc645c46c1b2c87aa461f5956755ab308503bb7ec258e723a1"
     }
   },
   "width": 480,

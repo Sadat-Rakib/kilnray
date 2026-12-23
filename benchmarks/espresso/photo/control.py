@@ -38,7 +38,7 @@ if args.morning:
     counts = (418, 138046)
 assert json.loads(source.read_text())["camera"] == expected
 with subprocess.Popen(
-    [ROOT / "prisma", "live", source],
+    [ROOT / "kilnray", "live", source],
     text=True,
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
@@ -64,7 +64,7 @@ with subprocess.Popen(
                     width=args.width,
                     spp=spp,
                     workers=3,
-                    out=str(folder / f"prisma{i}.exr"),
+                    out=str(folder / f"kilnray{i}.exr"),
                 )
             }
         )
@@ -96,7 +96,7 @@ with subprocess.Popen(
                 width=args.width,
                 spp=spp,
                 workers=3,
-                out=str(folder / "prisma.png"),
+                out=str(folder / "kilnray.png"),
             )
         }
     )

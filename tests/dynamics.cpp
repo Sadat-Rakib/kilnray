@@ -1,9 +1,9 @@
-#include <prisma/dynamics.hpp>
-#include <prisma/hull.hpp>
+#include <kilnray/dynamics.hpp>
+#include <kilnray/hull.hpp>
 #include <cassert>
 #include <map>
 #include <iostream>
-using namespace prisma;
+using namespace kilnray;
 
 static void closed(const Mesh &mesh) {
   assert(!mesh.faces.empty());

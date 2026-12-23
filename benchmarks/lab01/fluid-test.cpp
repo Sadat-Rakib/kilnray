@@ -1,8 +1,8 @@
 #include <cassert>
 #include <cstring>
 #include <limits>
-#include <prisma/fluid.hpp>
-using namespace prisma;
+#include <kilnray/fluid.hpp>
+using namespace kilnray;
 int main() {
   Fluid cached(.04f, true), direct(.04f);
   // More than forty neighbors triggers the overflow fallback.

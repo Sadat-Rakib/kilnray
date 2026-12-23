@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
-<title>Prisma · CPU studies</title>
+<title>Kilnray · CPU studies</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#19232b;--accent:#244fd0;--paper:#f7f8f6;--line:#d7ddd9;--muted:#53646c}
@@ -56,7 +56,7 @@ footer{border-top:1px solid var(--line);padding-top:15px;margin-top:26px;color:v
 }
 </style>
 <main>
-<header><strong>Prisma</strong><small class="eyebrow">CPU studies &nbsp; / &nbsp; Offline</small></header>
+<header><strong>Kilnray</strong><small class="eyebrow">CPU studies &nbsp; / &nbsp; Offline</small></header>
 <nav id="subjects" aria-label="Study"></nav>
 <article>
  <figure>
@@ -81,7 +81,7 @@ footer{border-top:1px solid var(--line);padding-top:15px;margin-top:26px;color:v
   </details>
  </section>
 </article>
-<footer><span>Prisma Engine &nbsp;/&nbsp; Native renderer</span><span>Recorded CPU results. No rendering or network calls in this page.</span></footer>
+<footer><span>Kilnray Engine &nbsp;/&nbsp; Native renderer</span><span>Recorded CPU results. No rendering or network calls in this page.</span></footer>
 </main>
 <script>
 const entries=/*CHALLENGES*/[];

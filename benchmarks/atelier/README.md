@@ -1,6 +1,6 @@
 # Atelier · glass, light and metal
 
-[Prisma](../../README.md) · [Optics guide](../../docs/optics.md) · [C++ scene](main.cpp) · [Recorded data](results/)
+[Kilnray](../../README.md) · [Optics guide](../../docs/optics.md) · [C++ scene](main.cpp) · [Recorded data](results/)
 
 What can we change without rebuilding the model? What is the cost of a preview?
 Atelier renders three procedural models with the **public C++20 headers**.
@@ -203,7 +203,7 @@ ffmpeg -framerate 24 -i out/sequence/turn/frame-%03d.ppm -c:v libx264 -pix_fmt y
 
 The spin keeps the mesh and BVH fixed and moves the camera and studio.
 Reserve at least 160 MiB for the sequence, concatenated PPM stream, OBJ
-and controls. No video encoder runs inside Prisma.
+and controls. No video encoder runs inside Kilnray.
 
 ## Limits
 

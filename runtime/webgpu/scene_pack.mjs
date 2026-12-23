@@ -1,7 +1,7 @@
-// Prisma Engine v2 WebGPU runtime binary packer, PRMW v1 wire codec,
+// Kilnray Engine v2 WebGPU runtime binary packer, PRMW v1 wire codec,
 // flat stackless BVH builder, dirty-range uploader, and pure-Node PNG writer.
-// Exact ABI counterpart: include/prisma/gpu_abi.hpp & examples/compute/scene_abi.wgsl.
-// Exact wire counterpart: include/prisma/wire.hpp & studio/wire.py.
+// Exact ABI counterpart: include/kilnray/gpu_abi.hpp & examples/compute/scene_abi.wgsl.
+// Exact wire counterpart: include/kilnray/wire.hpp & studio/wire.py.
 
 import { deflateSync } from 'node:zlib';
 
@@ -86,7 +86,7 @@ export class WireError extends Error {
   }
 }
 
-// ---------- IEEE 802.3 CRC-32 (matches Python zlib.crc32 & C++ prisma::wire::crc32) ----------
+// ---------- IEEE 802.3 CRC-32 (matches Python zlib.crc32 & C++ kilnray::wire::crc32) ----------
 
 const CRC32_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -215,7 +215,7 @@ export function decodeSceneSync(payload) {
   };
 }
 
-// ---------- Column-major 4x4 matrix math (matches prisma::scene::Mat4) ----------
+// ---------- Column-major 4x4 matrix math (matches kilnray::scene::Mat4) ----------
 
 export function identityMat4() {
   return [

@@ -37,11 +37,11 @@ def environment():
                 break
     files = [
         ROOT / "Makefile",
-        ROOT / "prisma",
+        ROOT / "kilnray",
         ROOT / "examples/compute/stream.hpp",
         ROOT / "studio/presets.json",
         ROOT / "studio/main.cpp",
-        *sorted(ROOT.glob("include/prisma/*.hpp")),
+        *sorted(ROOT.glob("include/kilnray/*.hpp")),
         *sorted(ROOT.glob("studio/*.hpp")),
         *sorted(ROOT.glob("studio/*.py")),
         Path(__file__).resolve(),
@@ -59,7 +59,7 @@ def environment():
 def benchmark(folder):
     start = perf_counter_ns()
     with Popen(
-        [ROOT / "prisma", "live", SOURCE], stdin=PIPE, stdout=PIPE, text=True
+        [ROOT / "kilnray", "live", SOURCE], stdin=PIPE, stdout=PIPE, text=True
     ) as session:
         initial = json.loads(session.stdout.readline())
         initial_ms = round((perf_counter_ns() - start) / 1e6, 3)

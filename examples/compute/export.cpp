@@ -3,11 +3,11 @@
 #include "../knot/scene.hpp"
 #include "../../benchmarks/atelier/number.hpp"
 #include "../../benchmarks/atelier/studio.hpp"
-#include <prisma/obj.hpp>
+#include <kilnray/obj.hpp>
 #include "stream.hpp"
 #include <iostream>
 
-using namespace prisma;
+using namespace kilnray;
 
 int main(int argc, char **argv) try {
   static_assert(std::endian::native == std::endian::little && sizeof(float) == 4);

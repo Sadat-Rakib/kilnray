@@ -1,8 +1,8 @@
-"""Verification suite for Prisma Engine v2 Wave 1 webgpu-runtime pillar.
+"""Verification suite for Kilnray Engine v2 Wave 1 webgpu-runtime pillar.
 
 Checks:
 1. ABI v1 binary packing parity (runtime/webgpu/scene_pack.mjs vs
-   include/prisma/gpu_abi.hpp and C++ build/test-contracts when present).
+   include/kilnray/gpu_abi.hpp and C++ build/test-contracts when present).
 2. Cross-language PRMW v1 binary wire round-trip (studio/wire.py <-> scene_pack.mjs),
    including IEEE CRC-32 and negative corruption checks.
 3. Dirty-range coalescing, TLAS-only refit (BLAS untouched), and pure-Node PNG encoding.
@@ -247,7 +247,7 @@ console.log('OK');
         assert struct.unpack_from("<f", frames[1].payload, 192)[0] == 1.25
 
         # Also cross-check raw IEEE CRC-32 equality directly
-        sample = b"prisma-engine-v2-webgpu-runtime"
+        sample = b"kilnray-engine-v2-webgpu-runtime"
         py_crc = zlib.crc32(sample) & 0xFFFFFFFF
         js_crc = int(run_node(f"import {{ crc32 }} from './runtime/webgpu/scene_pack.mjs'; console.log(crc32(Buffer.from({json.dumps(sample.decode())})));").strip())
         assert py_crc == js_crc, (py_crc, js_crc)

@@ -1,11 +1,11 @@
 # Render a whole scene from Blender
 
-Prisma renders glTF, GLB and OBJ files as they are: textures, instances,
+Kilnray renders glTF, GLB and OBJ files as they are: textures, instances,
 lights and the camera included. No conversion step, no size budget.
 
 ```sh
 make build/studio
-./prisma render room.glb --out out/room.png --width 1440
+./kilnray render room.glb --out out/room.png --width 1440
 ```
 
 In Blender use **File > Export > glTF 2.0**. Turn on *Cameras* and *Punctual
@@ -15,7 +15,7 @@ images as *Automatic* (PNG and JPEG).
 
 Without a `--photo` file the scene gets Photoreal, 64 samples per pixel (spp),
 a clear sky and a sun. A sun in the file sets where that sky's light comes
-from. Without a camera in the file, Prisma frames the whole model.
+from. Without a camera in the file, Kilnray frames the whole model.
 
 ## Sun, sky and haze
 
@@ -62,7 +62,7 @@ document.
 ```
 
 `materials` replaces a material of the file or adds one. `parts` adds Studio
-parts next to the model. One unit of the file is 1000 mm. `./prisma inspect
+parts next to the model. One unit of the file is 1000 mm. `./kilnray inspect
 room.glb` lists names, bounds and `notes` in JSON.
 
 The [editor](studio-editor.md) opens the same files, moves their parts and
@@ -71,7 +71,7 @@ renders them with textures.
 ## Large scenes
 
 An object used many times is stored once. Beyond a million triangles, when
-copies would dominate, Prisma keeps one ray index per shape and one for their
+copies would dominate, Kilnray keeps one ray index per shape and one for their
 placement. Smaller scenes keep the previous single index and the same pixels.
 
 What a scene costs is memory for its distinct triangles and textures. If the
@@ -96,7 +96,7 @@ and JPEG images.
 
 Left out, with a line in `notes`: Draco and meshopt compression, WebP and KTX2
 images, points and lines, and animation. One damaged mesh or image does not
-stop the rest. `./prisma export` writes Studio parts only, so it does not copy
+stop the rest. `./kilnray export` writes Studio parts only, so it does not copy
 an imported model into a new file.
 
 Imported scenes render on the CPU. `--device auto` picks it for them.

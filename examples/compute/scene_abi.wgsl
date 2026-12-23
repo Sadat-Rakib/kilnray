@@ -1,20 +1,20 @@
-// Prisma Engine v2 shared GPU binary ABI (WGSL reference).
-// CPU counterpart: include/prisma/gpu_abi.hpp (ABI version 1).
+// Kilnray Engine v2 shared GPU binary ABI (WGSL reference).
+// CPU counterpart: include/kilnray/gpu_abi.hpp (ABI version 1).
 // All structs use strictly 16-byte vec4/mat4x4 rows to guarantee identical
 // byte layout between C++20 std430 and WGSL storage/uniform buffers.
 
-const PRISMA_ABI_VERSION: u32 = 1u;
-const PRISMA_INVALID_ID: u32 = 0u;
+const KILNRAY_ABI_VERSION: u32 = 1u;
+const KILNRAY_INVALID_ID: u32 = 0u;
 
-const PRISMA_AOV_BEAUTY: u32 = 1u << 0u;
-const PRISMA_AOV_ALBEDO: u32 = 1u << 1u;
-const PRISMA_AOV_SHADING_NORMAL: u32 = 1u << 2u;
-const PRISMA_AOV_GEO_NORMAL: u32 = 1u << 3u;
-const PRISMA_AOV_DEPTH: u32 = 1u << 4u;
-const PRISMA_AOV_MOTION_VECTOR: u32 = 1u << 5u;
-const PRISMA_AOV_INSTANCE_ID: u32 = 1u << 6u;
-const PRISMA_AOV_SAMPLE_COUNT: u32 = 1u << 7u;
-const PRISMA_AOV_VARIANCE: u32 = 1u << 8u;
+const KILNRAY_AOV_BEAUTY: u32 = 1u << 0u;
+const KILNRAY_AOV_ALBEDO: u32 = 1u << 1u;
+const KILNRAY_AOV_SHADING_NORMAL: u32 = 1u << 2u;
+const KILNRAY_AOV_GEO_NORMAL: u32 = 1u << 3u;
+const KILNRAY_AOV_DEPTH: u32 = 1u << 4u;
+const KILNRAY_AOV_MOTION_VECTOR: u32 = 1u << 5u;
+const KILNRAY_AOV_INSTANCE_ID: u32 = 1u << 6u;
+const KILNRAY_AOV_SAMPLE_COUNT: u32 = 1u << 7u;
+const KILNRAY_AOV_VARIANCE: u32 = 1u << 8u;
 
 // 288 bytes (18 x 16)
 struct GpuInstance {

@@ -1,8 +1,8 @@
-"""Compact binary framing protocol for Prisma Studio incremental updates.
+"""Compact binary framing protocol for Kilnray Studio incremental updates.
 
-C++ counterpart: include/prisma/wire.hpp (little-endian, 24-byte header, IEEE CRC-32).
+C++ counterpart: include/kilnray/wire.hpp (little-endian, 24-byte header, IEEE CRC-32).
 Designed to sit alongside the existing transactional JSONL channel without breaking
-any current ./prisma command.
+any current ./kilnray command.
 """
 
 from dataclasses import dataclass

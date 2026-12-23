@@ -1,7 +1,7 @@
 #pragma once
 #include "models.hpp"
-#include <prisma/optics.hpp>
-#include <prisma/studio.hpp>
+#include <kilnray/optics.hpp>
+#include <kilnray/studio.hpp>
 #include <string_view>
 
 namespace atelier {

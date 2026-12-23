@@ -1,6 +1,6 @@
 // High-sample control independent of display mapping, file encoding and backdrop area.
 #include "../studio.hpp"
-#include <prisma/render.hpp>
+#include <kilnray/render.hpp>
 #include <iomanip>
 #include <iostream>
 

@@ -1,9 +1,9 @@
-#include <prisma/render.hpp>
+#include <kilnray/render.hpp>
 #include <cassert>
 #include <iostream>
 #include <iterator>
 
-using namespace prisma;
+using namespace kilnray;
 
 static Finish matte(const Vertex &, Kind) { return {{.4f, .25f, .08f}, {}}; }
 

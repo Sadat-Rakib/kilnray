@@ -1,6 +1,6 @@
-# Create with Prisma
+# Create with Kilnray
 
-For an agent with local command execution, or a human writing a scene. Prisma builds
+For an agent with local command execution, or a human writing a scene. Kilnray builds
 the model and renders the pixels. **You** interpret the brief, choose dimensions and
 inspect the result. No Blender, Three.js, Node, hosted service, API key or GPU is
 needed here. Use a C++20 compiler, GNU Make and Python 3.9+ on a little-endian
@@ -29,16 +29,16 @@ machine. Run from the repository root. Choose a fresh output path every time.
 
 ```sh
 make build/studio
-./prisma create perfume --out out/perfume.json --lighting out/light.json
-./prisma review out/perfume.json
-./prisma preview out/perfume.json --width 320 --out out/draft.png
-./prisma set out/perfume.json parts.flacon_cap.height 25 --out out/tall.json
-./prisma review out/tall.json --frame --out out/framed.json
-./prisma challenge out/framed.json --photo out/light.json --out out/trial \
+./kilnray create perfume --out out/perfume.json --lighting out/light.json
+./kilnray review out/perfume.json
+./kilnray preview out/perfume.json --width 320 --out out/draft.png
+./kilnray set out/perfume.json parts.flacon_cap.height 25 --out out/tall.json
+./kilnray review out/tall.json --frame --out out/framed.json
+./kilnray challenge out/framed.json --photo out/light.json --out out/trial \
   --width 384 --spp 24 --workers 3 --runs 3
-./prisma render out/framed.json --photo out/light.json --device cpu \
+./kilnray render out/framed.json --photo out/light.json --device cpu \
   --width 1080 --spp 128 --out out/final.png
-./prisma export out/framed.json --out out/product.glb
+./kilnray export out/framed.json --out out/product.glb
 ```
 
 The settings file is independent. If you rename materials, update its texture keys.
@@ -90,9 +90,9 @@ bottle diameter, means running the generator again, not editing linked constrain
 ## A photo is evidence, not a 3D scan
 
 ```sh
-./prisma fit reference.png --height 175 --mode loft --depth-ratio 0.72 --out out/fit.json
-./prisma review out/fit.json --reference reference.png
-./prisma challenge out/fit.json --reference reference.png --side unseen.png --out out/match
+./kilnray fit reference.png --height 175 --mode loft --depth-ratio 0.72 --out out/fit.json
+./kilnray review out/fit.json --reference reference.png
+./kilnray challenge out/fit.json --reference reference.png --side unseen.png --out out/match
 ```
 
 Use a single upright subject in a front-on, low-perspective image, with transparency
@@ -116,8 +116,8 @@ The foreground's mean colour is only an albedo starting point.
   feature can become curved. It is a geometric assumption, not measured depth.
 
 ```sh
-./prisma fit front.png --mode hull --side right.png --height 99 --out out/hull.json
-./prisma fit front.png --mode inflate --height 99 --out out/round.json
+./kilnray fit front.png --mode hull --side right.png --height 99 --out out/hull.json
+./kilnray fit front.png --mode inflate --height 99 --out out/round.json
 ```
 
 Both mask modes store binary strings (top row first, at most 192 × 192) and
@@ -146,7 +146,7 @@ handle, not a single shape. Inspect an oblique view even with two good scores.
 }
 ```
 
-The [C++ sculpt module](../include/prisma/sculpt.hpp) composes any number of ellipsoid
+The [C++ sculpt module](../include/kilnray/sculpt.hpp) composes any number of ellipsoid
 brushes in order. Positive brushes add, `carve` subtracts; start positive.
 Blend is a smooth transition in field units. Resolution (8–512) is the longest
 grid dimension before padding. Small details can vanish. A shared surface net
@@ -163,7 +163,7 @@ Use [Studio CSG](studio.md#booleans-optional) instead for exact solid operations
  "floor":-80,"velocity":[50,-10,0],"pos":[0,80,0],"resolution":56}
 ```
 
-[Native dynamics](../include/prisma/dynamics.hpp) run in **local coordinates**.
+[Native dynamics](../include/kilnray/dynamics.hpp) run in **local coordinates**.
 Each shape has a floor, fixed sphere obstacles `[x,y,z,r]`, acceleration
 (default `[0,-9810,0]`), start and duration (default 0 and 4 s). Samples are
 rounded to 120 Hz, hold outside the interval, and can be scrubbed backward.
@@ -188,9 +188,9 @@ local state; an edit that changes physical parameters starts a new solve.
   A long simulation or fine sculpt still runs, with a line in `notes`.
 
 ```sh
-./prisma create dress --out out/dress.json --lighting out/dress-light.json
-./prisma export out/dress.json --bake-cloth 1.6 --keys 25 --out out/dress.glb
-./prisma animate out/dress.json --photo out/dress-light.json --start 0 --end 1 \
+./kilnray create dress --out out/dress.json --lighting out/dress-light.json
+./kilnray export out/dress.json --bake-cloth 1.6 --keys 25 --out out/dress.glb
+./kilnray animate out/dress.json --photo out/dress-light.json --start 0 --end 1 \
   --fps 24 --width 512 --spp 16 --slices 4 --out out/frames
 ```
 
@@ -228,16 +228,16 @@ the handoff checklist see [benchmarks/create](../benchmarks/create/README.md).
 
 ## Connect an MCP client
 
-Launch the absolute path of `prisma` with argument `mcp` and the repository as
+Launch the absolute path of `kilnray` with argument `mcp` and the repository as
 working directory. This implements a local [MCP tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
 subset over stdio (2025-06-18). Initialize the client, then call:
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
-| `prisma_study` | `{"subject":"sneaker"}` | Editable JSON |
-| `prisma_fit` | Base64 PNG in `png`, optional `mode`, `height`, `threshold` and hull `side_png` | Editable JSON and silhouette diagnostics |
-| `prisma_preview` | `scene` or `subject`; optional edit map `set`, `time`, `width`, `device` | First-hit review and a Fast PNG |
-| `prisma_render` | Same, plus optional `spp` (1–64) | Review and a Photoreal PNG with fitted tabletop lights |
+| `kilnray_study` | `{"subject":"sneaker"}` | Editable JSON |
+| `kilnray_fit` | Base64 PNG in `png`, optional `mode`, `height`, `threshold` and hull `side_png` | Editable JSON and silhouette diagnostics |
+| `kilnray_preview` | `scene` or `subject`; optional edit map `set`, `time`, `width`, `device` | First-hit review and a Fast PNG |
+| `kilnray_render` | Same, plus optional `spp` (1–64) | Review and a Photoreal PNG with fitted tabletop lights |
 
 Both image tools and Python `Scene.render` accept `device`: `cpu` (default),
 `gpu` (hardware required), or `auto` (CPU fallback allowed). The MCP text
@@ -246,7 +246,7 @@ result includes `render.requested_device`, `render.device` and, when relevant,
 review and the reproducible `challenge` reference remain on CPU.
 See [setup and limitations](compute.md#studio-photoreal-on-webgpu).
 
-For example, send this as the arguments to `prisma_render`:
+For example, send this as the arguments to `kilnray_render`:
 
 ```json
 {"subject":"perfume","set":{"parts.flacon_cap.height":25},"width":384,"spp":24}

@@ -1,8 +1,8 @@
 #pragma once
-#include <prisma/mesh.hpp>
+#include <kilnray/mesh.hpp>
 
 namespace atelier {
-using namespace prisma;
+using namespace kilnray;
 enum Part { Bottle, Cavity, LiquidTop, Collar, Cap, Band, Dark, Rose, Light, LensBall };
 
 // A contour goes from the underside up to the shoulder. The last two

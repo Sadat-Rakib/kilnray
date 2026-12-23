@@ -10,9 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BIN = ROOT / "build" / "bench-instancing"
-DEFAULT_OUT = Path(
-    "/home/clawd/.openclaw/workspace-archer/rounds/prisma-engine-v2/scene-accel/bench_10k.json"
-)
+DEFAULT_OUT = ROOT / "build" / "bench_10k.json"
 
 
 def main() -> int:

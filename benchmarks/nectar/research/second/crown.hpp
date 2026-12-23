@@ -1,7 +1,7 @@
 #pragma once
-#include <prisma/dispersion.hpp>
+#include <kilnray/dispersion.hpp>
 namespace lab {
-using namespace prisma;
+using namespace kilnray;
 // A deterministic dielectric tree for non-overlapping glass in air.
 // Split both branches, use exact unpolarized Fresnel at each interface.
 // Never normalize missing radiance back into the result.

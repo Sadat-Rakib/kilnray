@@ -6,22 +6,22 @@ sampling, edge-stopping spatial denoising, temporal reprojection, and optional O
 
 ## Headers
 
-- `include/prisma/exr.hpp` (`namespace prisma::exr`): zero-dependency OpenEXR 2.0 uncompressed
+- `include/kilnray/exr.hpp` (`namespace kilnray::exr`): zero-dependency OpenEXR 2.0 uncompressed
   scanline float32 writer and reader supporting arbitrary channels sorted alphabetically per the
   OpenEXR specification.
-- `include/prisma/reconstruct.hpp` (`namespace prisma::reconstruct`): `AdaptiveController`,
+- `include/kilnray/reconstruct.hpp` (`namespace kilnray::reconstruct`): `AdaptiveController`,
   `denoise_atrous`, `TemporalAccumulator`, PFM helpers, and `OidnBridge`.
 
 Both headers compile standalone with:
 `-std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -pthread`.
 
 Frozen Wave 0 contracts (`aov.hpp`, `scene_ir.hpp`, `gpu_abi.hpp`, `wire.hpp`) and legacy files
-(`include/prisma/render.hpp`, `studio/develop.hpp`) remain untouched.
+(`include/kilnray/render.hpp`, `studio/develop.hpp`) remain untouched.
 
 ## Multi-AOV OpenEXR Export
 
-`prisma::exr::pack_film(film, mask, apply_exposure)` exports enabled channels from
-`prisma::aov::Film` in alphabetical ASCII order:
+`kilnray::exr::pack_film(film, mask, apply_exposure)` exports enabled channels from
+`kilnray::aov::Film` in alphabetical ASCII order:
 
 - `B`, `G`, `R`: linear beauty without tone mapping or clamping (preserves HDR values above `10.0`).
 - `albedo.B`, `albedo.G`, `albedo.R`
@@ -39,7 +39,7 @@ channel planes.
 
 ## Adaptive Sampling
 
-`AdaptiveController` reads Welford luminance variance directly from `prisma::aov::Film` and computes:
+`AdaptiveController` reads Welford luminance variance directly from `kilnray::aov::Film` and computes:
 
 `relative_std_error = sqrt(variance / n) / max(luma, luma_floor)`
 
@@ -85,7 +85,7 @@ samples `(x - motion.x, y - motion.y)`.
 
 `OidnBridge` never links OIDN obligatorily into the header-only core:
 
-- At compile time, defining `PRISMA_ENABLE_OIDN` when `<OpenImageDenoise/oidn.h>` is present
+- At compile time, defining `KILNRAY_ENABLE_OIDN` when `<OpenImageDenoise/oidn.h>` is present
   enables the C API path.
 - At runtime, `OidnBridge::probe()` checks for `oidnDenoise` in `PATH` (or explicit `cli_path`) and
   invokes it via POSIX `fork`/`execv` (no shell) using temporary little-endian PFM buffers.

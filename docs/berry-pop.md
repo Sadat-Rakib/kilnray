@@ -32,4 +32,4 @@ python3 examples/berry-pop/render.py --out out/full --width 1536 --spp 40 --thre
 | `--out` | `out` | Output directory; matching filenames are replaced |
 | `--macro` | Off | Tighter framing; adds `-macro` to the filename |
 
-[View the geometry in 3D](viewer.md) · [Check the output](testing.md#berry-pop) · [Back to Prisma](../README.md)
+[View the geometry in 3D](viewer.md) · [Check the output](testing.md#berry-pop) · [Back to Kilnray](../README.md)

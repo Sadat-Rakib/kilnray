@@ -1,11 +1,11 @@
 #pragma once
-#include <prisma/mesh.hpp>
+#include <kilnray/mesh.hpp>
 #include <fstream>
 #include <string>
 
 // Local interchange with export.js: native uint32 and float32, one block per mesh.
-inline void loadFruit(prisma::Mesh &scene, const std::string &path) {
-  using namespace prisma;
+inline void loadFruit(kilnray::Mesh &scene, const std::string &path) {
+  using namespace kilnray;
   static_assert(sizeof(V) == 12 && sizeof(float) == 4);
   std::ifstream in(path, std::ios::binary);
   if (!in)

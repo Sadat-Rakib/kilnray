@@ -1,5 +1,5 @@
-#include <prisma/openpbr.hpp>
-#include <prisma/openpbr_transport.hpp>
+#include <kilnray/openpbr.hpp>
+#include <kilnray/openpbr_transport.hpp>
 #include <cassert>
 #include <cmath>
 #include <cstdint>
@@ -8,8 +8,8 @@
 #include <iostream>
 #include <vector>
 
-using namespace prisma;
-using namespace prisma::openpbr;
+using namespace kilnray;
+using namespace kilnray::openpbr;
 
 namespace {
 
@@ -251,8 +251,8 @@ void test_reciprocity_and_pdf() {
     assert(near(pdf_int, 1.f, 0.01f));
   }
 
-  // Verify prisma::scene::Material -> openpbr::Params bridge preserves all key fields.
-  prisma::scene::Material sm;
+  // Verify kilnray::scene::Material -> openpbr::Params bridge preserves all key fields.
+  kilnray::scene::Material sm;
   sm.base_color = {0.2f, 0.6f, 0.9f};
   sm.coat_weight = 0.75f;
   sm.coat_ior = 1.6f;

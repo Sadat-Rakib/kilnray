@@ -1,10 +1,10 @@
 #pragma once
-#include <prisma/dispersion.hpp>
+#include <kilnray/dispersion.hpp>
 #include "second/crown.hpp"
-#include <prisma/studio.hpp>
+#include <kilnray/studio.hpp>
 
 namespace lab {
-using namespace prisma;
+using namespace kilnray;
 using std::vector;
 constexpr float spanY = 2.24f;
 inline Finish berry(const Vertex &v, Kind k) {

@@ -1,4 +1,4 @@
-"""Wavefront OBJ + MTL importer for Prisma Engine v2 (Python 3.9+ stdlib only).
+"""Wavefront OBJ + MTL importer for Kilnray Engine v2 (Python 3.9+ stdlib only).
 
 Loads:
 - Vertices (v), normals (vn), UVs (vt).
@@ -244,7 +244,7 @@ def load_obj(path: str | Path, flat_normals: bool = False) -> SceneIR:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Import Wavefront OBJ + MTL into Prisma PRMW v1 wire stream.")
+    parser = argparse.ArgumentParser(description="Import Wavefront OBJ + MTL into Kilnray PRMW v1 wire stream.")
     parser.add_argument("input", help="Path to .obj file")
     parser.add_argument("--wire", help="Write PRMW v1 binary wire stream to this path")
     parser.add_argument("--summary", help="Write JSON summary to this path (default: stdout)")

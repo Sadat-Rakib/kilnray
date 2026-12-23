@@ -1,7 +1,7 @@
 #pragma once
-#include <prisma/studio.hpp>
+#include <kilnray/studio.hpp>
 #include <bit>
-namespace prisma::compute {
+namespace kilnray::compute {
 struct Stream {
   std::vector<uint32_t> words;
   void put(V v, float w) {
@@ -37,4 +37,4 @@ struct Stream {
     }
   }
 };
-} // namespace prisma::compute
+} // namespace kilnray::compute

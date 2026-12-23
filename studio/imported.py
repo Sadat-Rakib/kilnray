@@ -3,7 +3,7 @@
 The front end reads structure only: nodes, materials and where each buffer and
 image sits in the file. The native worker reads vertices and texels itself, so
 a model with millions of triangles loads in about the time its file is read.
-Anything a file contains that Prisma cannot draw is left out and reported in
+Anything a file contains that Kilnray cannot draw is left out and reported in
 `notes`; it never stops the rest of the scene.
 """
 
@@ -139,7 +139,7 @@ class Imported:
     def store(self, data):
         """Bytes the file has in another form, kept while the scene is in use."""
         if self.scratch is None:
-            self.scratch = tempfile.TemporaryDirectory(prefix="prisma-import-")
+            self.scratch = tempfile.TemporaryDirectory(prefix="kilnray-import-")
         file = Path(self.scratch.name) / f"{len(os.listdir(self.scratch.name))}.bin"
         with file.open("wb") as out:
             out.write(data)

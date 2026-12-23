@@ -1,14 +1,14 @@
 // Sweep a circle along a trefoil, export the mesh and render a turntable.
 #include "scene.hpp"
-#include <prisma/obj.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/obj.hpp>
+#include <kilnray/render.hpp>
 #include <charconv>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
 
-using namespace prisma;
+using namespace kilnray;
 namespace fs = std::filesystem;
 
 static int number(const char *arg, int limit) {
@@ -52,6 +52,6 @@ int main(int argc, char **argv) try {
   }
   std::cout << model.faces.size() << " triangles, " << frames << " frame(s) in " << dir << '\n';
 } catch (const std::exception &ex) {
-  std::cerr << "Prisma: " << ex.what() << '\n';
+  std::cerr << "Kilnray: " << ex.what() << '\n';
   return 1;
 }

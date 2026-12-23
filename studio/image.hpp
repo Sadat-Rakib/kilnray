@@ -1,5 +1,5 @@
 #pragma once
-#include <prisma/math.hpp>
+#include <kilnray/math.hpp>
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -22,7 +22,7 @@
 #pragma GCC diagnostic pop
 
 namespace workbench {
-using namespace prisma;
+using namespace kilnray;
 
 inline std::string decodePath(const std::string &s) {
   if (s == "-")

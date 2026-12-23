@@ -1,11 +1,11 @@
-// Prisma's BVH against Intel Embree 4 on identical rays, one ray per call.
+// Kilnray's BVH against Intel Embree 4 on identical rays, one ray per call.
 #include "../../studio/scene.hpp"
 #include <algorithm>
 #include <chrono>
 #include <embree4/rtcore.h>
 #include <iostream>
-#include <prisma/render.hpp>
-using namespace prisma;
+#include <kilnray/render.hpp>
+using namespace kilnray;
 using namespace workbench;
 
 struct Embree {

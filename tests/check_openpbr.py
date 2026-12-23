@@ -13,8 +13,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / "build" / "test-openpbr"
 HEADERS = [
-    "prisma/openpbr.hpp",
-    "prisma/openpbr_transport.hpp",
+    "kilnray/openpbr.hpp",
+    "kilnray/openpbr_transport.hpp",
 ]
 
 

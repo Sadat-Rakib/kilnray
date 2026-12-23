@@ -4,8 +4,8 @@
 #include <iostream>
 
 namespace {
-using namespace prisma;
-using namespace prisma::portrait;
+using namespace kilnray;
+using namespace kilnray::portrait;
 using Clock = std::chrono::steady_clock;
 
 enum class View { Beauty, Fibers, Mask };

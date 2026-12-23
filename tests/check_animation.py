@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "prisma"
+CLI = ROOT / "kilnray"
 sys.path.insert(0, str(ROOT / "studio"))
 from animation import CameraPath, frame_count, slice_times
 from cli import Session

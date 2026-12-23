@@ -1,5 +1,5 @@
 {
-  "name": "prisma-compute",
+  "name": "kilnray-compute",
   "private": true,
   "type": "module",
   "dependencies": { "webgpu": "0.6.2" }

@@ -1,4 +1,4 @@
-"""Write RGB frames from the Prisma CPU renderer into sRGB PNG containers."""
+"""Write RGB frames from the Kilnray CPU renderer into sRGB PNG containers."""
 
 import argparse
 from pathlib import Path

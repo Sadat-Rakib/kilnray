@@ -1,9 +1,9 @@
-#include <prisma/render.hpp>
+#include <kilnray/render.hpp>
 #include <charconv>
 #include <iostream>
 #include "geometry.hpp"
 
-using namespace prisma;
+using namespace kilnray;
 
 static Finish berryFinish(const Vertex &v, Kind kind) {
   Finish mat;
@@ -57,7 +57,7 @@ template <class T> T number(const char *arg) {
 int main(int argc, char **argv) try {
   bool macro = argc == 7 && std::string(argv[6]) == "--macro";
   if (argc != 6 && !macro)
-    throw std::invalid_argument("Usage: prisma FRUIT_ID WIDTH SPP THREADS file.ppm [--macro]");
+    throw std::invalid_argument("Usage: kilnray FRUIT_ID WIDTH SPP THREADS file.ppm [--macro]");
   int f = number<int>(argv[1]);
   int w = number<int>(argv[2]), s = number<int>(argv[3]);
   int workers = std::string(argv[4]) == "auto" ? defaultWorkers() : number<int>(argv[4]);
@@ -73,6 +73,6 @@ int main(int argc, char **argv) try {
   std::cerr << scene.faces.size() << " triangles, " << w << "x" << w << ", " << s << " spp\n";
   return 0;
 } catch (const std::exception &ex) {
-  std::cerr << "Prisma: " << ex.what() << "\n";
+  std::cerr << "Kilnray: " << ex.what() << "\n";
   return 1;
 }

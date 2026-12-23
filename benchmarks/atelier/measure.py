@@ -74,7 +74,7 @@ def environment():
     cpu = Path('/proc/cpuinfo')
     model = next((line.split(':', 1)[1].strip() for line in cpu.read_text().splitlines()
                   if line.startswith('model name')), '') if cpu.exists() else platform.processor()
-    sources = [*Path('include/prisma').glob('*.hpp'), *Path('benchmarks/atelier').glob('*pp'),
+    sources = [*Path('include/kilnray').glob('*.hpp'), *Path('benchmarks/atelier').glob('*pp'),
                Path('benchmarks/atelier/measure.py'), Path('Makefile')]
     return dict(cpu=model, system=platform.system(), arch=platform.machine(), workers=4,
                 compiler=subprocess.check_output([os.getenv('CXX', 'g++'), '--version'],

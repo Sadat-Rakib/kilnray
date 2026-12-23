@@ -1,9 +1,9 @@
-#include <prisma/optics.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/optics.hpp>
+#include <kilnray/render.hpp>
 #include <cassert>
 #include <iostream>
 
-using namespace prisma;
+using namespace kilnray;
 
 static bool near(V a, V b, float tolerance = 1.e-5f) { return length(a - b) < tolerance; }
 

@@ -1,10 +1,10 @@
 #pragma once
 #include <iostream>
-#include <prisma/geometry.hpp>
+#include <kilnray/geometry.hpp>
 #include "simulation.hpp"
-#include <prisma/hull.hpp>
-#include <prisma/optics.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/hull.hpp>
+#include <kilnray/optics.hpp>
+#include <kilnray/render.hpp>
 #include "image.hpp"
 #include "world.hpp"
 #include <cstring>
@@ -13,7 +13,7 @@
 #include <sstream>
 
 namespace workbench {
-using namespace prisma;
+using namespace kilnray;
 struct Ink {
   V color;
   float metal, rough, ior, grain, coat, anisotropy;
@@ -232,7 +232,7 @@ inline Mesh bufferShape(Reader &r) {
 
 // Private, numeric interchange with the Python front end. Never evaluate scene text.
 inline Mesh makeShape(Reader &r, bool allowMirror = true, Checkpoints *checkpoints = nullptr) {
-  namespace g = prisma::geometry;
+  namespace g = kilnray::geometry;
   auto kind = r.read<std::string>();
   int sides = r.count();
   if (kind == "mirror" && allowMirror)
@@ -474,7 +474,7 @@ struct Scene {
       for (auto &shape : shapes)
         if (!shape->built() && !shape->faces.empty())
           bare.push_back(shape.get());
-      prisma::detail::parallelRows(int(bare.size()), defaultWorkers(),
+      kilnray::detail::parallelRows(int(bare.size()), defaultWorkers(),
                                    [&](int i) { bare[i]->build(); });
       std::vector<std::pair<const Mesh *, Placement>> list;
       for (auto &o : next)
@@ -533,7 +533,7 @@ private:
       else
         files.push_back({decodePath(path), offset, size, &entry->second, {}});
     }
-    prisma::detail::parallelRows(int(files.size()), defaultWorkers(), [&](int i) {
+    kilnray::detail::parallelRows(int(files.size()), defaultWorkers(), [&](int i) {
       auto &f = files[i];
       try {
         *f.slot = std::make_shared<Image>(f.path, f.offset, f.size);

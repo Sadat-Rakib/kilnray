@@ -13,7 +13,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLI = ROOT / "prisma"
+CLI = ROOT / "kilnray"
 QUAD = [-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]
 COLORS = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)]  # rows from the top
 

@@ -26,7 +26,7 @@ def digest(path):
 
 
 def sources(root):
-    files = [root/'Makefile', *root.glob('include/prisma/*.hpp'),
+    files = [root/'Makefile', *root.glob('include/kilnray/*.hpp'),
              *root.glob('examples/knot/*pp'), *root.glob('benchmarks/atelier/*pp')]
     return {str(f.relative_to(root)): digest(f) for f in sorted(files)}
 

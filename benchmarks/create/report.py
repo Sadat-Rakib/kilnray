@@ -1,4 +1,4 @@
-"""Package one or more unmodified 'prisma challenge' folders in offline HTML."""
+"""Package one or more unmodified 'kilnray challenge' folders in offline HTML."""
 
 import argparse
 from base64 import b64encode
@@ -32,7 +32,7 @@ def bundle(path):
         return "data:image/png;base64," + b64encode(data).decode("ascii")
 
     root = json.loads(read("report.json"))
-    check(root["protocol"] == "prisma-cpu-1", "unsupported report")
+    check(root["protocol"] == "kilnray-cpu-1", "unsupported report")
     opts = root["options"]
     check(opts["device"] == "cpu", "not a CPU report")
     read("model.glb", root["glb_sha256"])

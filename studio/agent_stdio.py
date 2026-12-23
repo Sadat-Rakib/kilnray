@@ -40,13 +40,13 @@ def definitions():
     )
     return [
         tool(
-            "prisma_study",
+            "kilnray_study",
             "Get an editable Studio JSON scene in millimetres.",
             dict(subject=subject),
             ["subject"],
         ),
         tool(
-            "prisma_fit",
+            "kilnray_fit",
             "Fit an upright silhouette from a base64 PNG. Returns editable geometry, not a 3D scan.",
             dict(
                 png=dict(type="string"),
@@ -58,12 +58,12 @@ def definitions():
             ["png"],
         ),
         tool(
-            "prisma_preview",
+            "kilnray_preview",
             "Check a scene or study, optionally edit, and return visibility and a Fast PNG. Time in seconds.",
             options,
         ),
         tool(
-            "prisma_render",
+            "kilnray_render",
             "Render a scene or study with fitted Photoreal tabletop lights. Time in seconds.",
             dict(**options, spp=dict(type="integer", minimum=1, maximum=64)),
         ),
@@ -77,11 +77,11 @@ def text(value):
 def call(session, params):
     name = params.get("name")
     args = params.get("arguments", {})
-    if name == "prisma_study":
+    if name == "kilnray_study":
         fields(args, "subject")
         require(isinstance(args["subject"], str), "invalid subject")
         return [text(study(args["subject"]))]
-    if name == "prisma_fit":
+    if name == "kilnray_fit":
         fields(args, "png", "mode side_png height threshold")
         threshold = count(args.get("threshold", 32), 1, 255)
 
@@ -98,8 +98,8 @@ def call(session, params):
         session.update(scene)
         return [text(scene), text(review(session, front, side=side))]
 
-    photo = name == "prisma_render"
-    require(name in ("prisma_preview", "prisma_render"), "unknown tool")
+    photo = name == "kilnray_render"
+    require(name in ("kilnray_preview", "kilnray_render"), "unknown tool")
     fields(args, "", "scene subject set width time device" + (" spp" if photo else ""))
     width = count(args.get("width", 256), 32, 512)
     spp = count(args.get("spp", 12 if photo else 2), 1, 64)
@@ -201,7 +201,7 @@ def serve(binary, session_type):
                     result=dict(
                         protocolVersion=VERSION,
                         capabilities=dict(tools={}),
-                        serverInfo=dict(name="prisma-studio", version="1.0"),
+                        serverInfo=dict(name="kilnray-studio", version="1.0"),
                     ),
                 )
                 state = "initializing"

@@ -93,7 +93,7 @@ def haze(value):
 
 def neural():
     """Whether Open Image Denoise is installed for the worker to load."""
-    chosen = os.environ.get("PRISMA_OIDN")
+    chosen = os.environ.get("KILNRAY_OIDN")
     return Path(chosen).is_file() if chosen else bool(find_library("OpenImageDenoise"))
 
 

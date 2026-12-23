@@ -2,7 +2,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iostream>
-#include <prisma/wire_scene.hpp>
+#include <kilnray/wire_scene.hpp>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -16,8 +16,8 @@ void check(bool cond, const std::string &msg) {
   }
 }
 
-prisma::Box scene_world_bounds(const prisma::scene::Scene &scene) {
-  prisma::Box total;
+kilnray::Box scene_world_bounds(const kilnray::scene::Scene &scene) {
+  kilnray::Box total;
   for (const auto &inst : scene.instances()) {
     if (!inst.visible)
       continue;
@@ -32,8 +32,8 @@ prisma::Box scene_world_bounds(const prisma::scene::Scene &scene) {
 int dump_stats(const std::string &path) {
   std::ifstream in(path, std::ios::binary);
   check(static_cast<bool>(in), "cannot open wire file: " + path);
-  prisma::scene::Scene scene;
-  const auto stats = prisma::wire::read_scene_stream(in, scene);
+  kilnray::scene::Scene scene;
+  const auto stats = kilnray::wire::read_scene_stream(in, scene);
 
   size_t ttracks = 0, mtracks = 0, skin_verts = 0, morph_targets = 0;
   size_t decoded_textures = 0;
@@ -49,7 +49,7 @@ int dump_stats(const std::string &path) {
     if (!t.linear_data.empty())
       ++decoded_textures;
   }
-  prisma::Box wb = scene_world_bounds(scene);
+  kilnray::Box wb = scene_world_bounds(scene);
   if (scene.instances().empty()) {
     wb.lo = {0.f, 0.f, 0.f};
     wb.hi = {0.f, 0.f, 0.f};
@@ -100,10 +100,10 @@ void run_negative_tests() {
   // 1. Truncated stream (empty)
   {
     std::istringstream empty("");
-    prisma::scene::Scene s;
+    kilnray::scene::Scene s;
     bool threw = false;
     try {
-      (void)prisma::wire::read_scene_stream(empty, s);
+      (void)kilnray::wire::read_scene_stream(empty, s);
     } catch (const std::exception &) {
       threw = true;
     }
@@ -113,10 +113,10 @@ void run_negative_tests() {
   {
     std::string bad(24, '\x00');
     std::istringstream in(bad);
-    prisma::scene::Scene s;
+    kilnray::scene::Scene s;
     bool threw = false;
     try {
-      (void)prisma::wire::read_scene_stream(in, s);
+      (void)kilnray::wire::read_scene_stream(in, s);
     } catch (const std::exception &) {
       threw = true;
     }
@@ -127,14 +127,14 @@ void run_negative_tests() {
     std::vector<uint8_t> payload = {'P', 'W', 'S', '1', 0, 0, 0, 0, 0, 0, 0, 0,
                                     0,   0,   0,   0,   0, 0, 0, 0, 0, 0, 0, 0,
                                     0,   0,   0,   0};
-    auto frame = prisma::wire::encode_frame(prisma::wire::Opcode::Hello, 0, payload);
+    auto frame = kilnray::wire::encode_frame(kilnray::wire::Opcode::Hello, 0, payload);
     frame.back() ^= 0xFFu;
     std::string raw(reinterpret_cast<const char *>(frame.data()), frame.size());
     std::istringstream in(raw);
-    prisma::scene::Scene s;
+    kilnray::scene::Scene s;
     bool threw = false;
     try {
-      (void)prisma::wire::read_scene_stream(in, s);
+      (void)kilnray::wire::read_scene_stream(in, s);
     } catch (const std::exception &) {
       threw = true;
     }
@@ -145,31 +145,31 @@ void run_negative_tests() {
     std::string stream;
     std::vector<uint8_t> hello(4 + 8 + 4 + 8 + 4, 0);
     std::memcpy(hello.data(), "PWS1", 4);
-    auto f0 = prisma::wire::encode_frame(prisma::wire::Opcode::Hello, 0, hello);
+    auto f0 = kilnray::wire::encode_frame(kilnray::wire::Opcode::Hello, 0, hello);
     stream.append(reinterpret_cast<const char *>(f0.data()), f0.size());
 
     std::array<float, 9> verts{0, 0, 0, 1, 0, 0, 0, 1, 0};
-    auto f1 = prisma::wire::encode_frame(
-        prisma::wire::Opcode::GeometryVertices, 1,
-        prisma::wire::as_bytes(std::span<const float>(verts)));
+    auto f1 = kilnray::wire::encode_frame(
+        kilnray::wire::Opcode::GeometryVertices, 1,
+        kilnray::wire::as_bytes(std::span<const float>(verts)));
     stream.append(reinterpret_cast<const char *>(f1.data()), f1.size());
 
     std::array<uint32_t, 3> bad_idx{0, 1, 99};
-    auto f2 = prisma::wire::encode_frame(
-        prisma::wire::Opcode::GeometryIndices, 1,
-        prisma::wire::as_bytes(std::span<const uint32_t>(bad_idx)));
+    auto f2 = kilnray::wire::encode_frame(
+        kilnray::wire::Opcode::GeometryIndices, 1,
+        kilnray::wire::as_bytes(std::span<const uint32_t>(bad_idx)));
     stream.append(reinterpret_cast<const char *>(f2.data()), f2.size());
 
-    prisma::wire::SceneSyncPayload sync{1, 0xFF, 0};
-    auto f3 = prisma::wire::encode_frame(prisma::wire::Opcode::SceneSync, 0,
-                                         prisma::wire::pack_pod(sync));
+    kilnray::wire::SceneSyncPayload sync{1, 0xFF, 0};
+    auto f3 = kilnray::wire::encode_frame(kilnray::wire::Opcode::SceneSync, 0,
+                                         kilnray::wire::pack_pod(sync));
     stream.append(reinterpret_cast<const char *>(f3.data()), f3.size());
 
     std::istringstream in(stream);
-    prisma::scene::Scene s;
+    kilnray::scene::Scene s;
     bool threw = false;
     try {
-      (void)prisma::wire::read_scene_stream(in, s);
+      (void)kilnray::wire::read_scene_stream(in, s);
     } catch (const std::exception &) {
       threw = true;
     }

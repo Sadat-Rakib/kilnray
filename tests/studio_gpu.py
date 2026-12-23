@@ -19,7 +19,7 @@ with TemporaryDirectory() as tmp:
     variant = Path(tmp) / "lacquer.json"
     patch = original.with_name("finish.jsonl").read_text().splitlines()[0]
     p = run(
-        ["./prisma", "live", original],
+        ["./kilnray", "live", original],
         input=patch + "\n" + json.dumps({"save": str(variant)}) + "\n",
         text=True,
         capture_output=True,
@@ -33,7 +33,7 @@ with TemporaryDirectory() as tmp:
     )
     for scene, t in ((original, 0), (original, 2.5), (variant, 0)):
         cmd = [
-            "./prisma",
+            "./kilnray",
             "preview",
             scene,
             "--width",
@@ -111,7 +111,7 @@ with TemporaryDirectory() as tmp:
     # Compare to independent fresh-process renders, including a partial batch.
     root = Path(tmp)
     command = [
-        "./prisma",
+        "./kilnray",
         "preview",
         "benchmarks/espresso/espresso.json",
         "--webgpu",

@@ -1,8 +1,8 @@
-# Prisma Engine
+# Kilnray Engine
 
 **Build 3D models in code. Render photorealistic images and animations on the CPU. No GPU required.**
 
-Prisma is an experimental C++20 engine for developers and AI coding agents.
+Kilnray is an experimental C++20 engine for developers and AI coding agents.
 Describe a product once, then change the finish, move the camera or animate a
 part without rebuilding the model by hand.
 
@@ -18,9 +18,9 @@ part without rebuilding the model by hand.
   <a href="benchmarks/espresso/photo/README.md#espresso-v2-in-motion"><strong>Espresso V2 in motion</strong></a> · Photoreal on CPU · 6 seconds at 24 fps
 </p>
 
-[Create a product with an agent](#ask-your-coding-agent-for-a-product) · [Render Espresso V2](#render-espresso-v2) · [Edit a material](#edit-in-prisma-studio-without-recompiling) · [Build your own scene](#build-your-own-scene) · [Compare CPU times with Cycles](#cpu-benchmarks)
+[Create a product with an agent](#ask-your-coding-agent-for-a-product) · [Render Espresso V2](#render-espresso-v2) · [Edit a material](#edit-in-kilnray-studio-without-recompiling) · [Build your own scene](#build-your-own-scene) · [Compare CPU times with Cycles](#cpu-benchmarks)
 
-## Why use Prisma?
+## Why use Kilnray?
 
 Need catalog images of one espresso machine in a dozen finishes?
 Keep the camera and lights fixed, change one material in a script and render
@@ -28,29 +28,29 @@ each version from the same angle. You can do this on a CPU server without
 installing Blender, running a browser or opening a 3D editor.
 
 - **Choose how to model.** Edit JSON scenes from the command line with
-  Prisma Studio (`./prisma`). Change dimensions, materials or poses without
+  Kilnray Studio (`./kilnray`). Change dimensions, materials or poses without
   recompiling. You can also build geometry with the [C++ library](docs/scenes.md).
 - **Review changes in Git.** Ask a coding agent to change the walnut
   finish, inspect the JSON diff and compare the renders. The agent
-  edits the scene file; Prisma itself does not turn prompts into models.
+  edits the scene file; Kilnray itself does not turn prompts into models.
 - **Preview before the final render.** Use **Fast** to check framing and placement.
   Switch to **[Photoreal](docs/photoreal.md)** for soft shadows, reflections
   and depth of field on the same geometry.
 
 - **Bring a scene from Blender.** Export a GLB and run
-  `./prisma render room.glb --out out/room.png`. Textures, instances, lights
+  `./kilnray render room.glb --out out/room.png`. Textures, instances, lights
   and camera come along. Add a [sun, sky and haze](docs/import.md).
 
-### When to use Prisma, Blender or Three.js
+### When to use Kilnray, Blender or Three.js
 
-**Blender and Cycles.** For a scripted product shot, Prisma can handle
+**Blender and Cycles.** For a scripted product shot, Kilnray can handle
 parametric modeling, lighting, mechanical animation and offline rendering
 from start to finish. Choose Blender for visual brush sculpting, manual mesh
 editing, complex character rigs or a material node editor.
 
 **Three.js.** If you only need product images, animation frames or a 3D
-asset, Prisma can generate them without a JavaScript scene or Node.js.
-For an interactive configurator, export an animated GLB from Prisma and
+asset, Kilnray can generate them without a JavaScript scene or Node.js.
+For an interactive configurator, export an animated GLB from Kilnray and
 choose a viewer. The [native-backed editor](docs/studio-editor.md) works
 without Three.js. An older [offline demo](benchmarks/espresso/README.md#offline-viewer)
 uses Three.js and its own lighting; it is not part of rendering.
@@ -71,9 +71,9 @@ For an editable starting point, run this from the repository root:
 
 ```sh
 make build/studio
-./prisma create sneaker --out out/shoe.json --lighting out/shoe-light.json
-./prisma review out/shoe.json
-./prisma challenge out/shoe.json --photo out/shoe-light.json --out out/shoe-study
+./kilnray create sneaker --out out/shoe.json --lighting out/shoe-light.json
+./kilnray review out/shoe.json
+./kilnray challenge out/shoe.json --photo out/shoe-light.json --out out/shoe-study
 ```
 
 Open `out/shoe-study/final.png` and the three check views. Edit the named parts
@@ -96,8 +96,8 @@ and install the local Node.js binding once:
 ```sh
 make build/studio
 pnpm --dir examples/compute install --frozen-lockfile --ignore-scripts
-./prisma devices
-./prisma render examples/studio/dial.json --photo examples/studio/tabletop.json \
+./kilnray devices
+./kilnray render examples/studio/dial.json --photo examples/studio/tabletop.json \
   --device gpu --width 512 --spp 16 --out out/dial-gpu.png
 ```
 
@@ -123,8 +123,8 @@ Clone the repository and build Studio once. Use a fresh output directory
 each time you run `takes.py`.
 
 ```sh
-git clone https://github.com/Mdx2025/prisma-render.git
-cd prisma-render
+git clone https://github.com/Sadat-Rakib/kilnray.git
+cd kilnray
 make build/studio
 python3 benchmarks/espresso/photo/takes.py out/espresso --width 512 --spp 96
 ```
@@ -151,7 +151,7 @@ explain why the exact bytes can vary across systems.
 
 </details>
 
-## Edit in Prisma Studio without recompiling
+## Edit in Kilnray Studio without recompiling
 
 The [quick start](#render-espresso-v2) writes two JSON files per shot.
 In `out/espresso/`, `studio.json` describes
@@ -161,15 +161,15 @@ The commands below save a new scene, preview it, render the final image
 and export the model. Use fresh filenames for each run.
 
 ```sh
-./prisma set out/espresso/studio.json materials.walnut.rough 0.45 --out out/wood.json
-./prisma preview out/wood.json --out out/draft.png
-./prisma render out/wood.json --photo out/espresso/studio-photo.json \
+./kilnray set out/espresso/studio.json materials.walnut.rough 0.45 --out out/wood.json
+./kilnray preview out/wood.json --out out/draft.png
+./kilnray render out/wood.json --photo out/espresso/studio-photo.json \
   --width 512 --spp 64 --out out/wood.png
-./prisma export out/wood.json --out out/wood.glb
+./kilnray export out/wood.json --out out/wood.glb
 ```
 
 - **Fast** is the default renderer. Use it for framing and quick edits. Keep the worker
-  running with [`prisma live` and JSONL](docs/studio.md#keep-a-worker-alive).
+  running with [`kilnray live` and JSONL](docs/studio.md#keep-a-worker-alive).
 - **[Photoreal](docs/photoreal.md)** is the optional path tracer. Pass
   `--photo` for multi-bounce lighting, HDR reflections, soft shadows, material
   maps and depth of field. Save a PNG or a linear OpenEXR.
@@ -195,8 +195,8 @@ per pixel. Look at how the grip reflects in the lacquer.
 ```sh
 make build/studio
 s=examples/studio/dial.json
-./prisma render "$s" --width 512 --spp 128 --out out/dial-fast.png
-./prisma render "$s" --photo examples/studio/tabletop.json \
+./kilnray render "$s" --width 512 --spp 128 --out out/dial-fast.png
+./kilnray render "$s" --photo examples/studio/tabletop.json \
   --width 512 --spp 128 --out out/dial.png
 ```
 
@@ -211,7 +211,7 @@ to suit your object's size.
   [primitives, lathed profiles, sweeps and arrays](docs/studio.md#shape-reference)
   or use [optional boolean operations (CSG)](docs/studio.md#booleans-optional).
 - **C++:** [draw your first triangle](docs/scenes.md) with the
-  [header-only library](include/prisma/). No Python required.
+  [header-only library](include/kilnray/). No Python required.
 
 For a more complex example, [Espresso V2](benchmarks/espresso/photo/README.md)
 models the drip tray’s 91 holes as openings in the mesh. Even the stream
@@ -227,28 +227,28 @@ threads. Here, **spp** means samples per pixel.
 
 | Renderer | Time (s) | RGB error ↓ |
 | :--- | ---: | ---: |
-| Prisma Photoreal · 64 spp | 17.59 | 3.057 |
-| Prisma Photoreal · 128 spp | 33.54 | 2.418 |
+| Kilnray Photoreal · 64 spp | 17.59 | 3.057 |
+| Kilnray Photoreal · 128 spp | 33.54 | 2.418 |
 | Blender Cycles · 64 spp | 36.97 | 2.577 |
 
-At 64 spp, Prisma finished sooner but had more error.
-At 128 spp, Prisma took **9.3% less time** than Cycles at 64 spp and came
+At 64 spp, Kilnray finished sooner but had more error.
+At 128 spp, Kilnray took **9.3% less time** than Cycles at 64 spp and came
 closer to the reference. At 384 × 384, Cycles finished first: 5.22 s vs.
-6.62 s for Prisma at those same sample counts.
+6.62 s for Kilnray at those same sample counts.
 
 RGB error is the mean absolute difference from a 512-spp Cycles reference
 on a 0–255 display scale. It measures agreement with Cycles, not realism.
 
 [Compare images and settings](benchmarks/espresso/photo/README.md#cpu-control) · [Raw 1024 px results](benchmarks/espresso/photo/results-1024.json) · [Recalculate the metrics](docs/testing.md#photoreal)
 
-**Animation · [Knot](docs/knot.md).** On four CPU threads, Prisma generated
+**Animation · [Knot](docs/knot.md).** On four CPU threads, Kilnray generated
 the model, exported the OBJ and wrote **48 frames in 5.41 s** (320 × 320,
 4 spp). This [separate benchmark](benchmarks/speed/README.md) excludes video encoding.
 
 For a faster preview workflow, see the [original Espresso animation in Fast](benchmarks/espresso/README.md#motion).
 
 [Six Knot and Atelier workloads](benchmarks/speed/README.md) took 12.7–31.8%
-less time than the previous Prisma CPU implementation. All 53 images and six
+less time than the previous Kilnray CPU implementation. All 53 images and six
 OBJ files matched byte for byte. [Tests and troubleshooting](docs/testing.md)
 
 ## More examples
@@ -276,7 +276,7 @@ OBJ files matched byte for byte. [Tests and troubleshooting](docs/testing.md)
 
 | [Néctar · fibers](benchmarks/nectar/README.md) | [Coins · glass](benchmarks/lab01/README.md#coins) | [Flow · particles](benchmarks/lab01/README.md#mist-and-flow) |
 | :---: | :---: | :---: |
-| ![Fine fibers on a raspberry](benchmarks/nectar/results/prisma.png) | ![Three tilted glass discs](benchmarks/lab01/images/prisma-1.png) | ![A flowing sheet of particles](benchmarks/lab01/images/prisma-3.png) |
+| ![Fine fibers on a raspberry](benchmarks/nectar/results/kilnray.png) | ![Three tilted glass discs](benchmarks/lab01/images/kilnray-1.png) | ![A flowing sheet of particles](benchmarks/lab01/images/kilnray-3.png) |
 
 These experiments use their own rendering code, not Studio presets.
 [Néctar](benchmarks/nectar/README.md) compares complete raspberry workflows
@@ -287,10 +287,15 @@ explores glass, shadows, fibers, particles and [water impact](benchmarks/lab01/R
 
 ## License
 
-Prisma is free to use, modify and sell, including in commercial products,
+Kilnray is free to use, modify and sell, including in commercial products,
 under the [Apache License 2.0](LICENSE). Keep the license and
 [notice](NOTICE) when you redistribute it. A few bundled test assets have
 [their own terms](THIRD_PARTY.md). Unless you state otherwise, contributions
 you submit are licensed under Apache 2.0 as well.
+
+Kilnray is a renamed, modified distribution of
+[Prisma Engine](https://github.com/Mdx2025/prisma-render) by MDX, and keeps its
+commit history. Benchmark figures in this repository were measured upstream.
+Kilnray is not affiliated with or endorsed by MDX.
 
 [Changelog](CHANGELOG.md)

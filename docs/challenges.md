@@ -1,6 +1,6 @@
 # How to test a new scene
 
-[Prisma](../README.md) · [Existing tests](testing.md) · [Néctar protocol](../benchmarks/nectar/README.md)
+[Kilnray](../README.md) · [Existing tests](testing.md) · [Néctar protocol](../benchmarks/nectar/README.md)
 
 [Atelier](../benchmarks/atelier/README.md) now implements the synthetic bottle,
 lighting edits and turntable. Matching a **real** bottle to held-out

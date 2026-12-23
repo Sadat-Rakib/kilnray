@@ -39,14 +39,14 @@ struct WildStudio {
   Studio base;
   enum class Coat { Off, Legacy, Panels, Contact };
   Coat coating=Coat::Legacy;
-#if defined(PRISMA_GROW_VECTOR) || defined(PRISMA_PLAIN_STRANDS)
+#if defined(KILNRAY_GROW_VECTOR) || defined(KILNRAY_PLAIN_STRANDS)
   Mesh down;
 #else
   IndexedGeometry<StrandVertices> down;
 #endif
   // Tapered, double-sided triangular filaments grown in object coordinates.
   void grow(float angle) {
-#ifndef PRISMA_GROW_VECTOR
+#ifndef KILNRAY_GROW_VECTOR
     // The first variate controls stochastic rounding. Summing candidates
     // bounds the final count before discarding inward-facing strands.
     size_t slots = 0;

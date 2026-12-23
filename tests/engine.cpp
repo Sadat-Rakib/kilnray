@@ -1,10 +1,10 @@
 // Properties the fast paths must keep: exact hits, stratification, valid PDFs.
 #include "../studio/look.hpp"
-#include <prisma/mesh.hpp>
-#include <prisma/radiance.hpp>
+#include <kilnray/mesh.hpp>
+#include <kilnray/radiance.hpp>
 #include <iostream>
 #include <set>
-using namespace prisma;
+using namespace kilnray;
 
 static void require(bool ok, const char *what) {
   if (!ok)

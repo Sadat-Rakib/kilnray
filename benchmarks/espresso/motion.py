@@ -99,7 +99,7 @@ def main():
     args.output.mkdir(parents=True)
     source = json.loads(SCENE.read_text())
     with Popen(
-        [ROOT / "prisma", "live", SCENE], stdin=PIPE, stdout=PIPE, text=True
+        [ROOT / "kilnray", "live", SCENE], stdin=PIPE, stdout=PIPE, text=True
     ) as worker:
 
         def call(request=None):

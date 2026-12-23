@@ -1,6 +1,6 @@
 # Lab 03 · Espresso
 
-[Prisma Studio](../../docs/studio.md) · [Editable scene](espresso.json) · [Timing data](results.json) · [WebGPU controls](quality.jsonl)
+[Kilnray Studio](../../docs/studio.md) · [Editable scene](espresso.json) · [Timing data](results.json) · [WebGPU controls](quality.jsonl)
 
 Can an agent change an industrial assembly without writing triangles,
 waiting for a compiler or building a separate glTF exporter? This is an
@@ -28,13 +28,13 @@ Use a fresh output directory. From the repository root:
 ```sh
 make build/studio
 s=benchmarks/espresso/espresso.json
-./prisma inspect "$s"
-./prisma preview "$s" --out out/draft.png
-./prisma live "$s" < benchmarks/espresso/finish.jsonl
-./prisma render "$s" --width 1440 --spp 48 --workers 4 --out out/hero.png
-./prisma render out/espresso-lacquer.json --width 1440 --spp 48 --workers 4 --out out/lacquer.png
-./prisma export "$s" --out out/Espresso.glb
-./prisma export "$s" --time 2.5 --out out/lever-down.obj
+./kilnray inspect "$s"
+./kilnray preview "$s" --out out/draft.png
+./kilnray live "$s" < benchmarks/espresso/finish.jsonl
+./kilnray render "$s" --width 1440 --spp 48 --workers 4 --out out/hero.png
+./kilnray render out/espresso-lacquer.json --width 1440 --spp 48 --workers 4 --out out/lacquer.png
+./kilnray export "$s" --out out/Espresso.glb
+./kilnray export "$s" --time 2.5 --out out/lever-down.obj
 ```
 
 For the 2048 × 2048 stills use `--width 2048 --spp 64` and new output paths.
@@ -97,7 +97,7 @@ pnpm --dir benchmarks/espresso install --frozen-lockfile --ignore-scripts
 node benchmarks/espresso/package.mjs build/espresso
 ```
 
-Open `build/espresso/Prisma-Espresso.html`. It contains both CPU stills,
+Open `build/espresso/Kilnray-Espresso.html`. It contains both CPU stills,
 two downloadable GLBs and a Three.js viewer. The Spanish controls switch
 finish, isolate the tray, gauge, cup or lever, separate the assemblies,
 scrub a four-second clip and toggle wireframe. Use the arrows to orbit and
@@ -116,7 +116,7 @@ not an estimate of manufacturing precision.
 The validator may report an informational unused tangent for directional
 materials. The 3D
 view uses Three.js lights and real-time approximations, **not** a live
-Prisma CPU or WebGPU render. It does not bake wood grain into a texture.
+Kilnray CPU or WebGPU render. It does not bake wood grain into a texture.
 
 ## Motion
 

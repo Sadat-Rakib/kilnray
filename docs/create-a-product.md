@@ -1,10 +1,10 @@
 # Create a product from scratch
 
 A working guide for coding agents, and for people who write scenes by hand.
-You turn a request or a photo into a JSON scene. Prisma turns the scene into
-images, frames and a GLB. **You are the modeler:** Prisma does not interpret
+You turn a request or a photo into a JSON scene. Kilnray turns the scene into
+images, frames and a GLB. **You are the modeler:** Kilnray does not interpret
 prompts. With a clean front photo, [fit a silhouette](agent-creation.md#a-photo-is-evidence-not-a-3d-scan)
-for the first version. Use `./prisma review scene.json` to find framing or mesh
+for the first version. Use `./kilnray review scene.json` to find framing or mesh
 issues. Neither tool can decide whether the product looks right. Inspect the renders.
 
 You need a shell, Python 3.9+, a C++20 compiler and a way to view PNG files.
@@ -15,7 +15,7 @@ together in a folder of your own, for example `out/lamp/`. Git ignores `out/`.
 make build/studio     # once, see docs/setup.md if it fails
 ```
 
-## Is Prisma the right tool?
+## Is Kilnray the right tool?
 
 - **Good fit:** objects you can describe with dimensions. Bottles, jars, lamps,
   speakers, appliances, dials, furniture, packaging, hardware.
@@ -61,7 +61,7 @@ parts and get the silhouette right before you add details.
   the floor needs `pos: [0, 10, 0]`. `lathe` is the exception: its profile uses
   the heights you write, so it can start at 0.
 - Trace a `lathe` profile from the bottom, up the **outside**. Add
-  `"smooth": true` and Prisma draws a real curve through your points. Place one
+  `"smooth": true` and Kilnray draws a real curve through your points. Place one
   wherever the shape changes direction, 6 to 15 are enough. Turns over 60° stay
   sharp, and a straight wall next to a small bevel stays straight.
 - `"smooth": true` also bends a `sweep`: handles, wires, laces.
@@ -84,7 +84,7 @@ In well under a second this writes `hero`, `front`, `side` and `top` images,
 framed to fit. It prints the real size, a `camera` that fits the whole object
 and `notes` about parts that float or sink below the floor. **Open all four
 images.** Then correct the scene and run it again with a new directory
-(`out/v2`, `out/v3`): Prisma never overwrites a file.
+(`out/v2`, `out/v3`): Kilnray never overwrites a file.
 
 Check on every pass:
 
@@ -107,13 +107,13 @@ from this repository, so keep running from its root.
 
 ```sh
 # Draft, about 20 seconds on six threads
-./prisma render scene.json --photo out/v3/paper.json --width 448 --spp 48 --out out/draft.png
+./kilnray render scene.json --photo out/v3/paper.json --width 448 --spp 48 --out out/draft.png
 
 # Good for most deliveries, one to two minutes
-./prisma render scene.json --photo out/v3/paper.json --width 900 --spp 96 --out out/good.png
+./kilnray render scene.json --photo out/v3/paper.json --width 900 --spp 96 --out out/good.png
 
 # Large final, about six times longer
-./prisma render scene.json --photo out/v3/paper.json --width 1600 --spp 192 --out out/final.png
+./kilnray render scene.json --photo out/v3/paper.json --width 1600 --spp 192 --out out/final.png
 ```
 
 If the scene moves, add `--time`: without it you photograph second 0.
@@ -212,7 +212,7 @@ Check poses with `views.py scene.json --time 1.5 --out out/t15`. The printed
 `camera` fits every key pose. Paste it into the scene, then render the sequence:
 
 ```sh
-./prisma animate scene.json --photo paper.json --out out/frames \
+./kilnray animate scene.json --photo paper.json --out out/frames \
   --start 0 --end 3 --fps 24 --width 640 --spp 64
 ```
 
@@ -225,15 +225,15 @@ your own video tool. Moving cameras and motion blur are in
 **Variants.** Change one value and keep the camera and lights:
 
 ```sh
-./prisma set scene.json materials.wood \
+./kilnray set scene.json materials.wood \
   '{"preset":"walnut","color":[0.5,0.32,0.16]}' --out out/oak.json
-./prisma render out/oak.json --photo paper.json --width 1024 --spp 96 --out out/oak.png
+./kilnray render out/oak.json --photo paper.json --width 1024 --spp 96 --out out/oak.png
 ```
 
 `set` only replaces a key that is already written in the scene. To add one,
 replace the whole object, as above.
 
-**3D file.** `./prisma export scene.json --out out/product.glb` writes geometry,
+**3D file.** `./kilnray export scene.json --out out/product.glb` writes geometry,
 basic materials and rigid motion for the web. Add `--bake-cloth 1 --keys 17`
 to sample a second of fabric motion. A changing liquid mesh is a snapshot.
 The GLB does not carry the photographic lights or procedural patterns. To include
@@ -269,6 +269,6 @@ Errors are one line of JSON with the part name first.
 
 - You opened the final image at full size, not only the preview.
 - Nothing floats or intersects by accident in any of the four views.
-- `./prisma validate scene.json` passes.
+- `./kilnray validate scene.json` passes.
 - You hand over the scene JSON, its light JSON, the PNG and, if asked, the GLB.
 - You tell the user which sizes you assumed and what you simplified.

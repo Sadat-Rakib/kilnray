@@ -44,7 +44,7 @@ async function variant(name, image, edit) {
   const path = resolve(output, name + '.glb');
   const commands = [...(edit ? [patch] : []), JSON.stringify({ export: path }),
     ...poses.flatMap(time => [JSON.stringify({ time }), JSON.stringify({ inspect:true })])];
-  const reply = execFileSync(file('../../prisma'), ['live', file('espresso.json')], {
+  const reply = execFileSync(file('../../kilnray'), ['live', file('espresso.json')], {
     input: commands.join('\n') + '\n', encoding: 'utf8',
   }).trim().split('\n').map(line => JSON.parse(line));
   assert.equal(reply.length, commands.length + 1);
@@ -127,4 +127,4 @@ const html = readFileSync(file('view.html'), 'utf8')
   .replace('GREEN_MODEL', green.model)
   .replace('PART_STATS', chrome.stats)
   .replace('BUNDLE_CODE', () => '/* ' + license + ' */\n' + result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script'));
-writeFileSync(resolve(output, 'Prisma-Espresso.html'), html, { flag: 'wx' });
+writeFileSync(resolve(output, 'Kilnray-Espresso.html'), html, { flag: 'wx' });

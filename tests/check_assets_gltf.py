@@ -1,21 +1,21 @@
-"""Verification harness for Prisma Engine v2 Wave 1 pillar `assets-gltf`.
+"""Verification harness for Kilnray Engine v2 Wave 1 pillar `assets-gltf`.
 
 Checks:
-1. Standalone header-only C++20 compile of include/prisma/wire_scene.hpp.
+1. Standalone header-only C++20 compile of include/kilnray/wire_scene.hpp.
 2. Full end-to-end pipeline across official Khronos glTF Sample Assets (static, textured,
    PBR with KHR_materials_{clearcoat,ior,transmission,volume,iridescence,emissive_strength},
    animated STEP/LINEAR/CUBICSPLINE, skeletal skinning, morph targets, sparse accessors):
-   Python import -> PRMW v1 wire stream -> C++ wire_scene.hpp -> prisma::scene::Scene.
+   Python import -> PRMW v1 wire stream -> C++ wire_scene.hpp -> kilnray::scene::Scene.
    Compares unique triangles, instances, materials, OpenPBR properties, world bounds,
    and animation tracks.
-3. OBJ + MTL importer -> PRMW v1 wire stream -> C++ wire_scene.hpp -> prisma::scene::Scene.
+3. OBJ + MTL importer -> PRMW v1 wire stream -> C++ wire_scene.hpp -> kilnray::scene::Scene.
 4. Synthetic glTF tests covering: triangle strip/fan, normalized & byteStride accessors,
    perspective/orthographic cameras, KHR_materials_sheen, KHR_materials_anisotropy,
    KHR_texture_transform, and PPM/PNG textures.
 5. Round-trip GLB export validation:
    - Built-in strict glTF 2.0 structural/schema validator (always runs).
    - Official Khronos `gltf-validator` whenever available (node_modules, PATH, or
-     PRISMA_GLTF_VALIDATOR_DIR).
+     KILNRAY_GLTF_VALIDATOR_DIR).
 6. Negative security & robustness tests (truncated GLB, buffer out-of-range,
    path traversal `../`, cyclic node hierarchy, corrupt CRC-32, invalid wire index).
 """
@@ -59,10 +59,10 @@ def check_standalone_header() -> None:
         "c++",
         "-",
     ]
-    src = "#include <prisma/wire_scene.hpp>\nint main() { return 0; }\n"
+    src = "#include <kilnray/wire_scene.hpp>\nint main() { return 0; }\n"
     proc = subprocess.run(cmd, input=src, text=True, capture_output=True)
     assert proc.returncode == 0, f"standalone compile failed:\n{proc.stderr}"
-    print("PASS standalone header-only compile (include/prisma/wire_scene.hpp)")
+    print("PASS standalone header-only compile (include/kilnray/wire_scene.hpp)")
 
 
 def validate_glb_structural(glb_bytes: bytes, label: str) -> dict:
@@ -139,7 +139,7 @@ def find_khronos_validator_runner() -> list[str] | None:
         ROOT / "benchmarks" / "espresso" / "node_modules" / "gltf-validator",
         Path("/tmp/gltf-validator-tool/node_modules/gltf-validator"),
     ]
-    env_dir = os.environ.get("PRISMA_GLTF_VALIDATOR_DIR")
+    env_dir = os.environ.get("KILNRAY_GLTF_VALIDATOR_DIR")
     if env_dir:
         candidates.insert(0, Path(env_dir) / "node_modules" / "gltf-validator")
         candidates.insert(0, Path(env_dir))

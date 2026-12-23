@@ -1,6 +1,6 @@
 # Portable Studio assets
 
-Use `./prisma export` for an editable model with basic materials. To include
+Use `./kilnray export` for an editable model with basic materials. To include
 [Photoreal](photoreal.md) surfaces, pass the settings explicitly to one of the
 tools below. They use the existing Studio worker. For conversion of an existing
 glTF scene, see [GLB round trips](assets-gltf.md#glb-round-trips).
@@ -19,7 +19,7 @@ scene="$work/shots/studio.json"
 photo="$work/shots/studio-photo.json"
 
 python3 studio/export_photo.py "$scene" --photo "$photo" --out "$work/model.glb"
-./prisma import "$work/model.glb" --out "$work/recovered.json"
+./kilnray import "$work/model.glb" --out "$work/recovered.json"
 
 python3 studio/package_photo.py "$scene" --photo "$photo" --out "$work/kit"
 ```
@@ -33,8 +33,8 @@ reference PNG. It copies the scene verbatim. Review its contents and asset right
 before redistribution. Move the kit and replay it from its new working directory.
 
 ```sh
-prisma="$PWD/prisma"
-(cd "$work/kit" && "$prisma" render scene.json --photo photo.json \
+kilnray="$PWD/kilnray"
+(cd "$work/kit" && "$kilnray" render scene.json --photo photo.json \
     --width 512 --spp 16 --out replay.png)
 ```
 

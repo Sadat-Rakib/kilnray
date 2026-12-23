@@ -1,4 +1,4 @@
-"""Round-trip glTF 2.0 / GLB exporter from Prisma SceneIR (Python 3.9+ stdlib only).
+"""Round-trip glTF 2.0 / GLB exporter from Kilnray SceneIR (Python 3.9+ stdlib only).
 
 Exports geometries (positions, normals, UVs, tangents, skin weights, morph targets),
 OpenPBR materials + KHR_materials_* extensions, embedded textures (PNG/JPEG),
@@ -667,7 +667,7 @@ def export_scene_glb(scene: SceneIR) -> bytes:
         nodes.append({"name": scene.name or "empty"})
         root_nodes.append(0)
     doc: dict[str, Any] = {
-        "asset": {"version": "2.0", "generator": "Prisma Engine v2 gltf_export_ir"},
+        "asset": {"version": "2.0", "generator": "Kilnray Engine v2 gltf_export_ir"},
         "scene": 0,
         "scenes": [{"name": scene.name or "Scene", "nodes": root_nodes}],
         "nodes": nodes,
@@ -724,7 +724,7 @@ def export_scene_glb(scene: SceneIR) -> bytes:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Round-trip glTF/GLB/OBJ through Prisma SceneIR to GLB.")
+    parser = argparse.ArgumentParser(description="Round-trip glTF/GLB/OBJ through Kilnray SceneIR to GLB.")
     parser.add_argument("input", help="Input .gltf, .glb, or .obj file")
     parser.add_argument("output", help="Output .glb file")
     args = parser.parse_args(argv)

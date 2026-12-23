@@ -19,7 +19,7 @@ class Film {
   template <class Pick>
   void expose(int from, int to, int stride, int workers, const PhotoSet &set, const Lens &lens,
               const Vapor &vapor, Pick pick) {
-    prisma::detail::parallelRows(width, workers, [&](int y) {
+    kilnray::detail::parallelRows(width, workers, [&](int y) {
       for (int x = 0; x < width; ++x) {
         const int i = y * width + x;
         if (!pick(i))
@@ -56,7 +56,7 @@ class Film {
       if (done == spp)
         return;
       std::vector<unsigned char> noisy(sum.size());
-      prisma::detail::parallelRows(width, workers, [&](int y) {
+      kilnray::detail::parallelRows(width, workers, [&](int y) {
         for (int x = 0; x < width; ++x) {
           float error = 0, light = 0;
           int n = 0;

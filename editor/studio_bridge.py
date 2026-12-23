@@ -423,7 +423,7 @@ class StudioBridge:
         self.binary = Path(binary) if binary else ROOT / "build" / "studio"
         require(self.binary.is_file(), f"missing worker binary {self.binary}; run make build/studio", 500)
         self.lock = threading.RLock()
-        self.uploads = Path(tempfile.mkdtemp(prefix="prisma-editor-"))
+        self.uploads = Path(tempfile.mkdtemp(prefix="kilnray-editor-"))
         self.upload_folder = None
         self.proc = subprocess.Popen(
             [str(self.binary)],

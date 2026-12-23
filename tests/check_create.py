@@ -18,7 +18,7 @@ from examples.create.studies import STUDIES
 
 def run(*args, ok=True):
     p = subprocess.run(
-        [ROOT / "prisma", *map(str, args)], capture_output=True, text=True, timeout=90
+        [ROOT / "kilnray", *map(str, args)], capture_output=True, text=True, timeout=90
     )
     assert p.returncode == int(not ok), (args, p.returncode, p.stdout[-1200:], p.stderr)
     out = json.loads(p.stdout.splitlines()[-1])
@@ -32,7 +32,7 @@ def read(file):
 
 def rpc(d):
     with subprocess.Popen(
-        [ROOT / "prisma", "mcp"], text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        [ROOT / "kilnray", "mcp"], text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
     ) as p:
 
         def send(method, params, notification=False):
@@ -54,24 +54,24 @@ def rpc(d):
         )["result"]["capabilities"] == {"tools": {}}
         send("notifications/initialized", {}, True)
         assert {t["name"] for t in send("tools/list", {})["result"]["tools"]} == {
-            "prisma_study",
-            "prisma_preview",
-            "prisma_render",
-            "prisma_fit",
+            "kilnray_study",
+            "kilnray_preview",
+            "kilnray_render",
+            "kilnray_fit",
         }
         doc = json.loads(
-            send("tools/call", dict(name="prisma_study", arguments=dict(subject="berry")))[
+            send("tools/call", dict(name="kilnray_study", arguments=dict(subject="berry")))[
                 "result"
             ]["content"][0]["text"]
         )
         for scene in ({}, dict(doc, extra="not allowed")):
-            assert send("tools/call", dict(name="prisma_preview", arguments=dict(scene=scene)))[
+            assert send("tools/call", dict(name="kilnray_preview", arguments=dict(scene=scene)))[
                 "result"
             ]["isError"]
         result = send(
-            "tools/call", dict(name="prisma_preview", arguments=dict(scene=doc, width=64))
+            "tools/call", dict(name="kilnray_preview", arguments=dict(scene=doc, width=64))
         )
-        auto = send("tools/call", dict(name="prisma_preview", arguments=dict(scene=doc, width=64, device="auto")))
+        auto = send("tools/call", dict(name="kilnray_preview", arguments=dict(scene=doc, width=64, device="auto")))
         content = auto["result"]["content"]
         device = json.loads(content[0]["text"])["render"]
         assert device["device"] == "cpu" and device["device_fallback"]
@@ -79,12 +79,12 @@ def rpc(d):
         image = result["result"]["content"][1]
         assert image["mimeType"] == "image/png" and b64decode(image["data"]).startswith(b"\x89PNG")
         assert send(
-            "tools/call", dict(name="prisma_preview", arguments=dict(scene=doc, out="path"))
+            "tools/call", dict(name="kilnray_preview", arguments=dict(scene=doc, out="path"))
         )["result"]["isError"]
         render = send(
             "tools/call",
             dict(
-                name="prisma_render",
+                name="kilnray_render",
                 arguments={
                     "subject": "perfume",
                     "width": 48,
@@ -99,7 +99,7 @@ def rpc(d):
         # A named subject should preserve its lights and procedural finishes
         # when moving from MCP to the regular authoring and rendering CLI.
         expected = send(
-            "tools/call", dict(name="prisma_render", arguments=dict(subject="berry", width=48, spp=4))
+            "tools/call", dict(name="kilnray_render", arguments=dict(subject="berry", width=48, spp=4))
         )["result"]
         fruit, lights, png = (d / n for n in ("rpc-berry.json", "rpc-lights.json", "rpc-berry.png"))
         run("create", "berry", "--out", fruit, "--lighting", lights)
@@ -114,14 +114,14 @@ def rpc(d):
             {"subject": "dress", "set": {"parts": None}},
             {"subject": "perfume", "set": {"parts.flacon_cap.shape": "boolean"}},
         ]:
-            assert send("tools/call", dict(name="prisma_render", arguments=args))["result"][
+            assert send("tools/call", dict(name="kilnray_render", arguments=args))["result"][
                 "isError"
             ]
-        bad = send("tools/call", dict(name="prisma_fit", arguments={"png": "!bad"}))
+        bad = send("tools/call", dict(name="kilnray_fit", arguments={"png": "!bad"}))
         assert bad["result"]["isError"]
         payload = b64encode((d / "profile.png").read_bytes()).decode("ascii")
         result = send(
-            "tools/call", dict(name="prisma_fit", arguments={"png": payload, "mode": "loft"})
+            "tools/call", dict(name="kilnray_fit", arguments={"png": payload, "mode": "loft"})
         )["result"]
         assert not result.get("isError"), result
         assert json.loads(result["content"][1]["text"])["silhouette_iou"] > 0.89
@@ -344,7 +344,7 @@ def motion(d):
     for subject in ("splash", "dress"):
         scene = d / (subject + ".json")
         with subprocess.Popen(
-            [ROOT / "prisma", "live", scene],
+            [ROOT / "kilnray", "live", scene],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             text=True,

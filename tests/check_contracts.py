@@ -1,11 +1,11 @@
-"""Verification harness for Prisma Engine v2 Wave 0 scene contracts.
+"""Verification harness for Kilnray Engine v2 Wave 0 scene contracts.
 
 Checks:
 1. Standalone header-only C++20 compilation of each new contract header under
    -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -pthread.
 2. Cross-language binary wire round-trip (C++ -> Python and Python -> C++).
 3. Rejection of corrupted CRC-32 frames and invalid magic/version headers.
-4. Structural parity between include/prisma/gpu_abi.hpp and examples/compute/scene_abi.wgsl.
+4. Structural parity between include/kilnray/gpu_abi.hpp and examples/compute/scene_abi.wgsl.
 """
 
 from pathlib import Path
@@ -22,10 +22,10 @@ import wire  # noqa: E402
 
 BIN = ROOT / "build" / "test-contracts"
 HEADERS = [
-    "prisma/aov.hpp",
-    "prisma/scene_ir.hpp",
-    "prisma/gpu_abi.hpp",
-    "prisma/wire.hpp",
+    "kilnray/aov.hpp",
+    "kilnray/scene_ir.hpp",
+    "kilnray/gpu_abi.hpp",
+    "kilnray/wire.hpp",
 ]
 EXPECTED_ABI_STRUCTS = {
     "GpuInstance": 6,
@@ -136,7 +136,7 @@ def check_wire_roundtrip() -> None:
 
 def check_wgsl_parity() -> None:
     wgsl_text = (ROOT / "examples" / "compute" / "scene_abi.wgsl").read_text(encoding="utf-8")
-    hpp_text = (ROOT / "include" / "prisma" / "gpu_abi.hpp").read_text(encoding="utf-8")
+    hpp_text = (ROOT / "include" / "kilnray" / "gpu_abi.hpp").read_text(encoding="utf-8")
 
     for struct_name, field_count in EXPECTED_ABI_STRUCTS.items():
         wgsl_match = re.search(rf"struct\s+{struct_name}\s*\{{(.*?)\n\}}", wgsl_text, re.DOTALL)

@@ -1,4 +1,4 @@
-// Persistent geometry and rendering worker. The public entry point is ./prisma.
+// Persistent geometry and rendering worker. The public entry point is ./kilnray.
 #include "film.hpp"
 #include "photo_gpu.hpp"
 #include "../examples/compute/stream.hpp"

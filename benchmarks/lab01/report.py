@@ -23,12 +23,12 @@ def require(condition, source):
 
 
 def motion():
-    rows = records("prisma.csv")
-    require(len(rows) == 96, "prisma.csv")
+    rows = records("kilnray.csv")
+    require(len(rows) == 96, "kilnray.csv")
     mesh = read("cycles-mesh.json")
     points = read("cycles-particles.json")
     require(mesh["effectiveSpp"] == {"0": 10, "1": 32}, "mesh samples")
-    print("Median milliseconds per frame | Prisma | Cycles")
+    print("Median milliseconds per frame | Kilnray | Cycles")
     for i, name in enumerate(["Ruby", "Glass", "Mist", "Flow"]):
         capture = mesh if i < 2 else points
         cycles = capture["times"][str(i)]

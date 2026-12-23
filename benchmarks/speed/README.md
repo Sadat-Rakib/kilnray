@@ -1,6 +1,6 @@
 # Same-output CPU comparison and WebGPU validation
 
-[Prisma](../../README.md) · [CPU runs and SHA-256 digests](cpu.json) · [WebGPU pixel checks](quality.json) · [Render on your machine](../../docs/compute.md)
+[Kilnray](../../README.md) · [CPU runs and SHA-256 digests](cpu.json) · [WebGPU pixel checks](quality.json) · [Render on your machine](../../docs/compute.md)
 
 ## CPU: time to finished files
 

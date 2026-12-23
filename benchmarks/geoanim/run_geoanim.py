@@ -1,4 +1,4 @@
-"""Runner for Prisma Engine v2 Wave 2 `geometry-animation` benchmark suite."""
+"""Runner for Kilnray Engine v2 Wave 2 `geometry-animation` benchmark suite."""
 
 from __future__ import annotations
 

@@ -2,9 +2,9 @@
 #include <chrono>
 #include <fstream>
 #include <iostream>
-#include <prisma/fluid.hpp>
-#include <prisma/render.hpp>
-using namespace prisma;
+#include <kilnray/fluid.hpp>
+#include <kilnray/render.hpp>
+using namespace kilnray;
 using namespace std;
 int main(int argc, char **argv) {
   const float dx = argc >= 4 ? stof(argv[3]) : .04f;

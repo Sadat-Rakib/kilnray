@@ -13,7 +13,7 @@ From the repository root, with the [C++ toolchain](setup.md) and Node.js 24:
 
 ```sh
 make build/gpu-scene build/knot build/atelier
-node examples/compute/preview.mjs build/prisma.html
+node examples/compute/preview.mjs build/kilnray.html
 ```
 
 Open the new file locally. It contains five CPU references, the corresponding
@@ -68,8 +68,8 @@ without writing an intermediate scene. Use a new path for each output.
 ```sh
 make build/studio
 s=benchmarks/espresso/espresso.json
-./prisma preview "$s" --webgpu --width 512 --spp 16 --progressive out/stages --out out/gpu.png
-./prisma preview "$s" --width 512 --spp 16 --workers 4 --depth 1 --out out/cpu.png
+./kilnray preview "$s" --webgpu --width 512 --spp 16 --progressive out/stages --out out/gpu.png
+./kilnray preview "$s" --width 512 --spp 16 --workers 4 --depth 1 --out out/cpu.png
 python3 tests/studio_gpu.py
 ```
 
@@ -149,11 +149,11 @@ Use the optional Dawn runtime for Studio `render` on Metal (macOS), Vulkan
 (Linux), or D3D12 (Windows where supported by the binding). For example:
 
 ```sh
-./prisma render scene.json --photo photo.json --device auto --width 512 --spp 32 --out frame.png
-./prisma render scene.json --photo photo.json --device gpu --width 64 --spp 8 --out linear.exr
+./kilnray render scene.json --photo photo.json --device auto --width 512 --spp 32 --out frame.png
+./kilnray render scene.json --photo photo.json --device gpu --width 64 --spp 8 --out linear.exr
 ```
 
-Run `./prisma devices` to check the worker build and adapter discovery.
+Run `./kilnray devices` to check the worker build and adapter discovery.
 Discovery is not a scene compatibility test. The CLI accepts `--device` for
 `preview`, `render` and `benchmark`. JSONL `preview` and `render` accept
 the same `device` key. Compare `requested_device` with `device`.

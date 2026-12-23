@@ -1,6 +1,6 @@
-#include <prisma/render.hpp>
+#include <kilnray/render.hpp>
 
-using namespace prisma;
+using namespace kilnray;
 
 Finish coral(const Vertex &, Kind) { return {{.85f, .11f, .06f}, {}}; }
 

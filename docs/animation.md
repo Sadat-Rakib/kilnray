@@ -1,6 +1,6 @@
 # Photoreal animation
 
-`prisma animate` renders a numbered PNG sequence. Put `motion` tracks in your
+`kilnray animate` renders a numbered PNG sequence. Put `motion` tracks in your
 scene to move parts or their parents. Use an optional camera path to move the
 view. The worker traces each shutter slice with the whole scene at that pose,
 so moving objects affect shadows and reflections as well as silhouettes.
@@ -29,7 +29,7 @@ cat > "$shot/scene.json" <<'JSON'
 }
 JSON
 printf '{}\n' > "$shot/photo.json"
-./prisma animate "$shot/scene.json" --photo "$shot/photo.json" \
+./kilnray animate "$shot/scene.json" --photo "$shot/photo.json" \
   --out "$shot/frames" --start 0 --end 1 --fps 12 --width 128 --spp 32 \
   --shutter 0.5 --slices 8 --workers 4
 printf 'Frames: %s/frames\n' "$shot"
@@ -65,7 +65,7 @@ interpolation and hold the first or last pose outside the path. A Photoreal
 `focal_mm` setting still overrides field of view. With `--vapor`, omit `seconds`
 from the vapor settings to use the time of each slice.
 
-In `prisma live`, send an `animate` action with the same fields, but pass
+In `kilnray live`, send an `animate` action with the same fields, but pass
 `photo` as an inline object and `camera` as an inline list. Read all progress
 lines until the animation summary or an `ok: false` error. The session returns
 to its prior time afterward.

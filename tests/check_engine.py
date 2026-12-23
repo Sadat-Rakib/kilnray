@@ -76,7 +76,7 @@ def main(folder, worker):
 
 
 with tempfile.TemporaryDirectory() as tmp, subprocess.Popen(
-    [ROOT / "prisma", "live", SOURCE],
+    [ROOT / "kilnray", "live", SOURCE],
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
     text=True,

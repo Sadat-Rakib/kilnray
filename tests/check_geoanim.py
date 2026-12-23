@@ -1,7 +1,7 @@
-"""Verification harness for Prisma Engine v2 Wave 2 pillar `geometry-animation`.
+"""Verification harness for Kilnray Engine v2 Wave 2 pillar `geometry-animation`.
 
 Checks:
-1. Standalone header-only C++20 compile of include/prisma/curves.hpp and include/prisma/deform.hpp
+1. Standalone header-only C++20 compile of include/kilnray/curves.hpp and include/kilnray/deform.hpp
    with -std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -pthread.
 2. Runs build/test-geoanim unit suite (curves, HairBsdf white furnace < 0.03, animation tracks,
    TRS/SLERP motion blur determinism, adaptive Catmull-Clark convergence).
@@ -56,8 +56,8 @@ def export_prmw(gltf_path: Path, out_path: Path) -> None:
 
 def main() -> None:
     assert BIN.is_file(), "run make build/test-geoanim first"
-    check_standalone_header("prisma/curves.hpp")
-    check_standalone_header("prisma/deform.hpp")
+    check_standalone_header("kilnray/curves.hpp")
+    check_standalone_header("kilnray/deform.hpp")
 
     proc = subprocess.run([str(BIN)], text=True, capture_output=True)
     sys.stdout.write(proc.stdout)

@@ -47,7 +47,7 @@ function mode(interactive, hint) {
   pressed(live, interactive);
   status.textContent = hint || (interactive ?
     'Arrastrá para girar. Usá dos dedos o la rueda para acercarte.' :
-    'Imagen calculada por Prisma. Elegí Modelo 3D para explorar las piezas y mover la palanca.');
+    'Imagen calculada por Kilnray. Elegí Modelo 3D para explorar las piezas y mover la palanca.');
 }
 function fallback() {
   live.disabled = true;

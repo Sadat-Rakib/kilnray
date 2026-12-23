@@ -1,6 +1,6 @@
-# Prisma Portrait · Mira
+# Kilnray Portrait · Mira
 
-[Prisma](../README.md) / [Header](../include/prisma/portrait.hpp) / [Example](../examples/portrait/)
+[Kilnray](../README.md) / [Header](../include/kilnray/portrait.hpp) / [Example](../examples/portrait/)
 
 Mira is a **photo-assisted bust**, not a 3D scan. An original, synthetic
 portrait supplies color, facial detail and local hair direction. A fitted
@@ -27,7 +27,7 @@ make benchmark-portrait
 
 The wrapper expands [mira.ppm.gz](../examples/portrait/mira.ppm.gz) in a
 temporary directory, reads linear color through the existing Studio P6
-loader and writes PNGs from Prisma's RGB output. The chart is a fictional
+loader and writes PNGs from Kilnray's RGB output. The chart is a fictional
 adult generated with OpenAI image generation for this example, stored as
 lossless 1254 × 1254 RGB8. No third-party photograph, likeness fit, model
 download, inference service or GPU is required at runtime.
@@ -45,16 +45,16 @@ download, inference service or GPU is required at runtime.
 
 ## Use the header with another subject
 
-Include only `<prisma/portrait.hpp>` for the helpers. Chart X points right,
+Include only `<kilnray/portrait.hpp>` for the helpers. Chart X points right,
 Y down, and Z toward the frontal camera. Depth uses the same scale as X.
 Here is a small, deliberately generic section model:
 
 ```cpp
-#include <prisma/portrait.hpp>
+#include <kilnray/portrait.hpp>
 
 int main() {
-  using namespace prisma;
-  using namespace prisma::portrait;
+  using namespace kilnray;
+  using namespace kilnray::portrait;
   Section rows[] = {{0, 43, 57, 0, 8}, {50, 10, 90, 0, 40}, {100, 40, 60, 0, 12}};
   Profile bust(rows);
   auto relief = [](float x, float y) {
@@ -90,7 +90,7 @@ int main() {
    onto the profile, then call `ribbon` with a radius and optional attributes.
    Strands use `Accent`, store the tangent in `Vertex::local`, and preserve
    `attr` for the shader. They are thin ribbons, not cylindrical hairs.
-4. **Shade and measure.** `skin` returns a Prisma `Finish` with a procedural
+4. **Shade and measure.** `skin` returns a Kilnray `Finish` with a procedural
    bump, roughness, gloss and a wrap parameter. The example samples a soft
    key with shadow rays and a tangent-based highlight. `coverage` averages
    the red channel in a half-open pixel rectangle of a linear mask frame.

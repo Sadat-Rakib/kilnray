@@ -1,3 +1,14 @@
+Kilnray
+A modified distribution of Prisma Engine.
+Source: https://github.com/Mdx2025/prisma-render, commit 0120ca410642b7a448cd37db126dc7c11bc44dc4
+
+Changes from Prisma Engine: renamed the project, its command, C++ namespace,
+include directory, macros and GLB metadata key; added a landing page in site/.
+Every text file that contained the former name was modified for the rename.
+The full list is in the git history. Kilnray is not affiliated with or endorsed by MDX.
+
+The original notice follows.
+
 Prisma Engine
 Copyright 2026 MDX
 

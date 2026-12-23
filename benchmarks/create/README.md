@@ -4,7 +4,7 @@ Does the same editable scene produce the same PNG with different CPU worker
 counts? How much does reusing a simulation save? Does an accurate front
 silhouette imply a good three-quarter view? These are separate questions.
 
-For the workflow from a request or a reference, see [Create with Prisma](../../docs/agent-creation.md).
+For the workflow from a request or a reference, see [Create with Kilnray](../../docs/agent-creation.md).
 No Blender, Three.js, Node.js, GPU or Python package is required for these
 controls. Run at the repo root with a fresh output path for every command.
 
@@ -77,7 +77,7 @@ also checks a forward/backward GLB round trip.
 
 ```sh
 python3 benchmarks/create/holdout.py out/mug
-./prisma challenge out/mug/inflate/scene.json --reference out/mug/source/0.png \
+./kilnray challenge out/mug/inflate/scene.json --reference out/mug/source/0.png \
   --side out/mug/source/90.png --width 160 --spp 8 --min-iou 0.90 --out out/mug-check
 python3 benchmarks/create/report.py out/mug-check --out out/cup.html
 ```
@@ -113,10 +113,10 @@ the first four rows. No customer photo was used.
    and settings for a performance comparison. Record modeling and revision
    time separately from render time.
 3. Keep a second view hidden until after freezing the model and camera.
-   For an upright front image try `./prisma fit front.png --height 140 --mode
+   For an upright front image try `./kilnray fit front.png --height 140 --mode
    loft --out out/model.json`. For a textual brief build named parts. Do not
    count a supplied side image as an unseen control if used during fitting.
-4. Run `./prisma challenge out/model.json --reference front.png --side right.png
+4. Run `./kilnray challenge out/model.json --reference front.png --side right.png
    --out out/trial`. Omit references for a brief-only test. Use explicit
    `--min-iou` or `--min-side-iou` only if the brief calls for a numeric target.
    Keep failed reports. Compare the final camera, right view, rear and an

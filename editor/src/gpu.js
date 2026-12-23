@@ -74,8 +74,8 @@ export class GpuRenderer {
       fetch('/runtime/webgpu/pathtrace.wgsl').then(r => r.text()),
     ]);
     const d = this.device;
-    const raster = d.createShaderModule({ label: 'prisma_pbr_raster', code: rasterSrc });
-    const trace = d.createShaderModule({ label: 'prisma_pathtrace', code: traceSrc });
+    const raster = d.createShaderModule({ label: 'kilnray_pbr_raster', code: rasterSrc });
+    const trace = d.createShaderModule({ label: 'kilnray_pathtrace', code: traceSrc });
     const blit = d.createShaderModule({ label: 'editor_blit', code: BLIT_WGSL });
     this.rasterPipeline = await d.createRenderPipelineAsync({
       layout: 'auto',

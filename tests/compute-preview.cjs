@@ -1,4 +1,4 @@
-// Playwright Chromium, offline file only. Run after building build/prisma.html.
+// Playwright Chromium, offline file only. Run after building build/kilnray.html.
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
@@ -17,7 +17,7 @@ const { chromium } = require('playwright');
       if (width === 390) {
         await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
       }
-      await page.goto(pathToFileURL('build/prisma.html').href);
+      await page.goto(pathToFileURL('build/kilnray.html').href);
       await page.waitForSelector('#choose button:enabled');
       assert.equal(await page.locator('#choose button').count(), 5);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

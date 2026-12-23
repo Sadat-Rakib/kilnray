@@ -1,9 +1,9 @@
-#include <prisma/obj.hpp>
+#include <kilnray/obj.hpp>
 #include <cassert>
 #include <iterator>
 #include <string>
 
-using namespace prisma;
+using namespace kilnray;
 
 int main() {
   Mesh mesh;

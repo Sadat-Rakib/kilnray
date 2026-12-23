@@ -15,7 +15,7 @@ def summarize(report):
     if len({r["hash"] for r in trials}) != 1 or not trials[0]["hash"]:
         raise ValueError("Geometry differs between takes")
 
-    for code, name in (("B", "Blender Cycles"), ("P", "Prisma")):
+    for code, name in (("B", "Blender Cycles"), ("P", "Kilnray")):
         runs = sorted((r for r in trials if r["engine"] == code), key=lambda r: r["total"])
         for run in runs:
             marks = [0, run["generated"], *run["assembly"], run["ready"], run["total"]]

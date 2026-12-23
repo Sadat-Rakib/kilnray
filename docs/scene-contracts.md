@@ -1,4 +1,4 @@
-# Prisma Engine v2 Scene Contracts (Wave 0)
+# Kilnray Engine v2 Scene Contracts (Wave 0)
 
 This document freezes the scene IR, GPU ABI, and incremental binary wire framing
 introduced in Wave 0 (`engine/scene-contracts`) for the seven parallel branches in
@@ -6,43 +6,43 @@ Wave 1 and Wave 2.
 
 ## Design Invariants
 
-- `include/prisma/` remains strictly standalone C++20 header-only: zero Python,
+- `include/kilnray/` remains strictly standalone C++20 header-only: zero Python,
   Node, GPU, or third-party dependencies. Every header compiles cleanly with
   `-std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -pthread`.
-- `prisma::Mesh` (`include/prisma/mesh.hpp`), Fast, Photoreal, and the existing
+- `kilnray::Mesh` (`include/kilnray/mesh.hpp`), Fast, Photoreal, and the existing
   Studio JSONL protocol remain untouched in behavior and historical hashes.
 - New contracts live under isolated namespaces to avoid collisions with
   `workbench::Scene` and `workbench::Instance` in `studio/scene.hpp`:
-  - `prisma::aov` (`include/prisma/aov.hpp`)
-  - `prisma::scene` (`include/prisma/scene_ir.hpp`, re-exports `prisma::aov::*`)
-  - `prisma::abi` (`include/prisma/gpu_abi.hpp`)
-  - `prisma::wire` (`include/prisma/wire.hpp` and Python `studio/wire.py`)
+  - `kilnray::aov` (`include/kilnray/aov.hpp`)
+  - `kilnray::scene` (`include/kilnray/scene_ir.hpp`, re-exports `kilnray::aov::*`)
+  - `kilnray::abi` (`include/kilnray/gpu_abi.hpp`)
+  - `kilnray::wire` (`include/kilnray/wire.hpp` and Python `studio/wire.py`)
 
 ## Headers and Files
 
-- `include/prisma/aov.hpp`: `Aov`, `AovMask`, `FilmConfig`, `AovSample`, `Film`.
-- `include/prisma/scene_ir.hpp`: `ResourceId`, `Version`, `DirtyFlag`/`DirtyMask`,
+- `include/kilnray/aov.hpp`: `Aov`, `AovMask`, `FilmConfig`, `AovSample`, `Film`.
+- `include/kilnray/scene_ir.hpp`: `ResourceId`, `Version`, `DirtyFlag`/`DirtyMask`,
   `Mat4`, `Quat`, `CurveSet`, `Geometry`, `Instance`, `Material` (OpenPBR Surface
   plus lossless `LegacyInk` bridge), `Texture`, `Camera`, `Light`,
   `TransformTrack`, `MorphTrack`, `Skeleton`, `AnimationClip`, `ResourcePool`,
   and `Scene`.
-- `include/prisma/gpu_abi.hpp`: 16-byte aligned `std430` structs with compile-time
+- `include/kilnray/gpu_abi.hpp`: 16-byte aligned `std430` structs with compile-time
   `sizeof`, `alignof`, and `offsetof` checks plus `pack_*` helpers.
 - `examples/compute/scene_abi.wgsl`: exact WGSL mirror of `gpu_abi.hpp`.
-- `include/prisma/wire.hpp` + `studio/wire.py`: little-endian 24-byte binary
+- `include/kilnray/wire.hpp` + `studio/wire.py`: little-endian 24-byte binary
   framing with IEEE CRC-32 for streaming heavy buffers alongside JSONL.
 
 ## Branch Ownership Map (Avoid Merge Conflicts)
 
-Wave 1 (branch from merged `feat/prisma-engine-v2` after Wave 0):
+Wave 1 (branch from merged `feat/kilnray-engine-v2` after Wave 0):
 - `scene-accel`: includes `scene_ir.hpp`, `mesh.hpp`, `gpu_abi.hpp`. Owns new
-  BLAS/TLAS headers (e.g. `include/prisma/accel.hpp`) and instancing benchmarks.
+  BLAS/TLAS headers (e.g. `include/kilnray/accel.hpp`) and instancing benchmarks.
 - `assets-gltf`: includes `scene_ir.hpp`, `mesh.hpp`. Owns glTF 2.0/GLB/OBJ
-  importers and exporters (outside `include/prisma/` or dedicated loader module).
+  importers and exporters (outside `include/kilnray/` or dedicated loader module).
 - `physical-transport`: includes `scene_ir.hpp`, `optics.hpp`, `photoreal.hpp`,
   `aov.hpp`. Owns OpenPBR BSDF layering, nested dielectrics, SSS, and wiring
   `FilmConfig::max_sample_luminance` into Photoreal (`<= 0.f` disables clamp,
-  replacing the hardcoded `vmin(c, 10)` in `include/prisma/render.hpp`).
+  replacing the hardcoded `vmin(c, 10)` in `include/kilnray/render.hpp`).
 - `film-reconstruction`: includes `aov.hpp`, `render.hpp`, `studio/develop.hpp`.
   Owns adaptive sampling, AOV writers (EXR), denoiser improvements, and optional
   OIDN hook.
@@ -66,17 +66,17 @@ without coordinating a contract bump (`kAbiVersion` / `kWireVersion`).
 ### Instancing without geometry duplication
 
 ```cpp
-prisma::scene::Scene scene;
-prisma::scene::Geometry geo;
-geo.mesh = shared_mesh; // std::shared_ptr<prisma::Mesh>
+kilnray::scene::Scene scene;
+kilnray::scene::Geometry geo;
+geo.mesh = shared_mesh; // std::shared_ptr<kilnray::Mesh>
 geo.compute_local_bounds();
 auto gid = scene.upsert_geometry(std::move(geo)).id;
 
 scene.reserve_instances(10000);
 for (int i = 0; i < 10000; ++i) {
-  prisma::scene::Instance inst;
+  kilnray::scene::Instance inst;
   inst.geometry_id = gid;
-  inst.set_transform(prisma::scene::Mat4::from_trs({float(i), 0.f, 0.f}, {}, {1.f}), false);
+  inst.set_transform(kilnray::scene::Mat4::from_trs({float(i), 0.f, 0.f}, {}, {1.f}), false);
   scene.upsert_instance(std::move(inst));
 }
 // scene.total_unique_triangles() == shared_mesh->faces.size()
@@ -86,8 +86,8 @@ for (int i = 0; i < 10000; ++i) {
 ### OpenPBR to legacy Studio bridge
 
 ```cpp
-prisma::scene::LegacyInk ink{{0.9f, 0.9f, 0.9f}, 0.f, 0.05f, 1.52f, 0.f, 0.f, 0.f};
-auto mat = prisma::scene::Material::from_legacy(ink);
+kilnray::scene::LegacyInk ink{{0.9f, 0.9f, 0.9f}, 0.f, 0.05f, 1.52f, 0.f, 0.f, 0.f};
+auto mat = kilnray::scene::Material::from_legacy(ink);
 auto roundtrip = mat.to_legacy(); // preserves color, metal, rough, ior, grain, coat, anisotropy
 ```
 
@@ -97,12 +97,12 @@ Note: opaque OpenPBR materials (`transmission_weight == 0.f`) map back to
 ### Film and unclamped HDR mode
 
 ```cpp
-prisma::aov::FilmConfig cfg;
+kilnray::aov::FilmConfig cfg;
 cfg.width = 1280;
 cfg.height = 720;
 cfg.max_sample_luminance = 0.f; // <= 0.f keeps true linear HDR (no clamp at 10)
-cfg.aovs = prisma::aov::kDenoiseAovMask;
-prisma::aov::Film film(cfg);
+cfg.aovs = kilnray::aov::kDenoiseAovMask;
+kilnray::aov::Film film(cfg);
 ```
 
 ## Shared GPU ABI Layout (ABI Version 1)

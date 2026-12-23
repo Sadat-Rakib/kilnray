@@ -1,5 +1,5 @@
 #pragma once
-#include <prisma/math.hpp>
+#include <kilnray/math.hpp>
 #include <cstdlib>
 #include <mutex>
 #include <stdexcept>
@@ -10,11 +10,11 @@
 
 namespace workbench {
 // Intel Open Image Denoise (Apache 2.0) through its C interface, resolved at
-// run time. Prisma builds and runs without it; only recipes that ask for it
-// need the shared library. Set PRISMA_OIDN to its path if it is not on the
+// run time. Kilnray builds and runs without it; only recipes that ask for it
+// need the shared library. Set KILNRAY_OIDN to its path if it is not on the
 // loader path. The device and filter stay warm between renders.
 class Oidn {
-  using V = prisma::V;
+  using V = kilnray::V;
   void *lib = nullptr, *device = nullptr, *rt = nullptr;
   int threads = 0;
   std::mutex lock;
@@ -33,7 +33,7 @@ class Oidn {
   }
   Oidn() {
 #if __has_include(<dlfcn.h>)
-    const char *chosen = std::getenv("PRISMA_OIDN");
+    const char *chosen = std::getenv("KILNRAY_OIDN");
     for (const char *name : {chosen, "libOpenImageDenoise.so.2", "libOpenImageDenoise.2.dylib",
                              "/opt/homebrew/lib/libOpenImageDenoise.2.dylib"}) {
       if (name && *name)
@@ -44,7 +44,7 @@ class Oidn {
 #endif
     if (!lib)
       throw std::invalid_argument(
-          "oidn needs Open Image Denoise 2.x: install it or set PRISMA_OIDN "
+          "oidn needs Open Image Denoise 2.x: install it or set KILNRAY_OIDN "
           "to the shared library, or use denoise instead");
   }
   void open(int count) {

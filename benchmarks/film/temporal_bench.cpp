@@ -1,4 +1,4 @@
-#include <prisma/reconstruct.hpp>
+#include <kilnray/reconstruct.hpp>
 
 #include <cmath>
 #include <cstdint>
@@ -12,9 +12,9 @@
 
 namespace {
 
-using prisma::V;
-using namespace prisma::aov;
-using namespace prisma::reconstruct;
+using kilnray::V;
+using namespace kilnray::aov;
+using namespace kilnray::reconstruct;
 
 struct CameraState {
   V eye;
@@ -27,27 +27,27 @@ struct CameraState {
 };
 
 CameraState make_camera(V eye, V target, float fov_deg, uint32_t w, uint32_t h) {
-  const V f = prisma::unit(target - eye);
-  const V r = prisma::unit(prisma::cross(f, V{0.f, 1.f, 0.f}));
-  const V u = prisma::cross(r, f);
-  return {eye, f, r, u, std::tan(prisma::rad(fov_deg) * 0.5f), w, h};
+  const V f = kilnray::unit(target - eye);
+  const V r = kilnray::unit(kilnray::cross(f, V{0.f, 1.f, 0.f}));
+  const V u = kilnray::cross(r, f);
+  return {eye, f, r, u, std::tan(kilnray::rad(fov_deg) * 0.5f), w, h};
 }
 
 V camera_ray_dir(const CameraState &cam, float px, float py) {
   const float aspect = float(cam.width) / float(cam.height);
   const float ndc_x = (2.f * (px + 0.5f) / float(cam.width) - 1.f) * aspect * cam.tan_half_fov;
   const float ndc_y = (1.f - 2.f * (py + 0.5f) / float(cam.height)) * cam.tan_half_fov;
-  return prisma::unit(cam.forward + cam.right * ndc_x + cam.up * ndc_y);
+  return kilnray::unit(cam.forward + cam.right * ndc_x + cam.up * ndc_y);
 }
 
 bool project_point(const CameraState &cam, V p, float &out_x, float &out_y) {
   const V d = p - cam.eye;
-  const float z = prisma::dot(d, cam.forward);
+  const float z = kilnray::dot(d, cam.forward);
   if (z <= 1e-4f)
     return false;
   const float aspect = float(cam.width) / float(cam.height);
-  const float ndc_x = prisma::dot(d, cam.right) / (z * aspect * cam.tan_half_fov);
-  const float ndc_y = prisma::dot(d, cam.up) / (z * cam.tan_half_fov);
+  const float ndc_x = kilnray::dot(d, cam.right) / (z * aspect * cam.tan_half_fov);
+  const float ndc_y = kilnray::dot(d, cam.up) / (z * cam.tan_half_fov);
   out_x = (ndc_x + 1.f) * 0.5f * float(cam.width) - 0.5f;
   out_y = (1.f - ndc_y) * 0.5f * float(cam.height) - 0.5f;
   return true;
@@ -55,8 +55,8 @@ bool project_point(const CameraState &cam, V p, float &out_x, float &out_y) {
 
 float intersect_sphere(V ro, V rd, V center, float radius) {
   const V oc = ro - center;
-  const float b = prisma::dot(oc, rd);
-  const float c = prisma::dot(oc, oc) - radius * radius;
+  const float b = kilnray::dot(oc, rd);
+  const float c = kilnray::dot(oc, oc) - radius * radius;
   const float disc = b * b - c;
   if (disc < 0.f)
     return -1.f;
@@ -74,9 +74,9 @@ float intersect_ground(V ro, V rd, float y_plane) {
 float gauss_sample(uint32_t frame, uint32_t x, uint32_t y, uint32_t s, uint32_t ch) {
   float sum = 0.f;
   for (uint32_t k = 0; k < 3; ++k) {
-    uint32_t h = prisma::hash32((frame * 2654435761u) ^ (x * 73856093u) ^ (y * 19349663u) ^
+    uint32_t h = kilnray::hash32((frame * 2654435761u) ^ (x * 73856093u) ^ (y * 19349663u) ^
                                 (s * 83492791u) ^ (ch * 1234567u) ^ (k * 99991u));
-    sum += prisma::u01(h) * 2.f - 1.f;
+    sum += kilnray::u01(h) * 2.f - 1.f;
   }
   return sum; // zero mean, std ~ 1
 }
@@ -110,7 +110,7 @@ struct RenderResult {
 RenderResult render_frame(int frame, int total_frames, uint32_t w, uint32_t h, uint32_t spp) {
   const ScenePose curr = scene_at_frame(frame, total_frames, w, h);
   const ScenePose prev = scene_at_frame(std::max(0, frame - 1), total_frames, w, h);
-  const V light_dir = prisma::unit(V{0.65f, 0.8f, 0.45f});
+  const V light_dir = kilnray::unit(V{0.65f, 0.8f, 0.45f});
 
   FilmConfig cfg;
   cfg.width = w;
@@ -141,13 +141,13 @@ RenderResult render_frame(int frame, int total_frames, uint32_t w, uint32_t h, u
       if (float t = intersect_sphere(ro, rd, curr.mover_center, mover_r); t > 0.f && t < best_t) {
         best_t = t;
         hit_id = 1u;
-        hit_n = prisma::unit(ro + rd * t - curr.mover_center);
+        hit_n = kilnray::unit(ro + rd * t - curr.mover_center);
         hit_alb = {0.88f, 0.22f, 0.14f};
       }
       if (float t = intersect_sphere(ro, rd, curr.static_center, static_r); t > 0.f && t < best_t) {
         best_t = t;
         hit_id = 2u;
-        hit_n = prisma::unit(ro + rd * t - curr.static_center);
+        hit_n = kilnray::unit(ro + rd * t - curr.static_center);
         hit_alb = {0.16f, 0.56f, 0.85f};
       }
       if (float t = intersect_ground(ro, rd, ground_y); t > 0.f && t < best_t) {
@@ -163,8 +163,8 @@ RenderResult render_frame(int frame, int total_frames, uint32_t w, uint32_t h, u
       float depth = 0.f;
       Vec2f mv{0.f, 0.f};
       if (hit_id == 0u) {
-        const float sky_t = prisma::sat(rd.y * 0.5f + 0.5f);
-        gt_c = prisma::mix(V{0.28f, 0.34f, 0.44f}, V{0.08f, 0.13f, 0.24f}, sky_t);
+        const float sky_t = kilnray::sat(rd.y * 0.5f + 0.5f);
+        gt_c = kilnray::mix(V{0.28f, 0.34f, 0.44f}, V{0.08f, 0.13f, 0.24f}, sky_t);
         hit_alb = gt_c;
         // Reproject far background direction.
         const V far_p = ro + rd * 200.f;
@@ -174,7 +174,7 @@ RenderResult render_frame(int frame, int total_frames, uint32_t w, uint32_t h, u
       } else {
         const V hit_p = ro + rd * best_t;
         depth = best_t;
-        const float ndl = std::max(0.f, prisma::dot(hit_n, light_dir));
+        const float ndl = std::max(0.f, kilnray::dot(hit_n, light_dir));
         // Soft analytical shadow test from mover/static onto hit point.
         float shadow = 1.f;
         if (hit_id != 1u && intersect_sphere(hit_p + hit_n * 1e-3f, light_dir, curr.mover_center,
@@ -205,7 +205,7 @@ RenderResult render_frame(int frame, int total_frames, uint32_t w, uint32_t h, u
         const V nvec{gauss_sample(uint32_t(frame), x, y, s, 0u) * noise_sigma,
                      gauss_sample(uint32_t(frame), x, y, s, 1u) * noise_sigma,
                      gauss_sample(uint32_t(frame), x, y, s, 2u) * noise_sigma};
-        smp.beauty = prisma::vmax(gt_c + nvec, V(0.f));
+        smp.beauty = kilnray::vmax(gt_c + nvec, V(0.f));
         smp.albedo = hit_alb;
         smp.shading_normal = hit_n;
         smp.geo_normal = hit_n;
@@ -420,7 +420,7 @@ int main(int argc, char **argv) {
     std::ostringstream json;
     json << std::fixed << std::setprecision(6);
     json << "{\n"
-         << "  \"benchmark\": \"prisma-film-temporal-24f\",\n"
+         << "  \"benchmark\": \"kilnray-film-temporal-24f\",\n"
          << "  \"frames\": " << frames << ",\n"
          << "  \"width\": " << width << ",\n"
          << "  \"height\": " << height << ",\n"

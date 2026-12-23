@@ -7,9 +7,9 @@
 #include <iomanip>
 #include <iostream>
 #include <memory>
-#include <prisma/curves.hpp>
-#include <prisma/deform.hpp>
-#include <prisma/wire_scene.hpp>
+#include <kilnray/curves.hpp>
+#include <kilnray/deform.hpp>
+#include <kilnray/wire_scene.hpp>
 #include <random>
 #include <sstream>
 #include <string>
@@ -17,7 +17,7 @@
 #include <thread>
 #include <vector>
 
-using namespace prisma;
+using namespace kilnray;
 using Clock = std::chrono::steady_clock;
 
 namespace {

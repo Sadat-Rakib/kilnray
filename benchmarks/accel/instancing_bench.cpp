@@ -1,4 +1,4 @@
-#include "prisma/accel.hpp"
+#include "kilnray/accel.hpp"
 #include <algorithm>
 #include <atomic>
 #include <chrono>
@@ -15,7 +15,7 @@
 #include <thread>
 #include <vector>
 
-using namespace prisma;
+using namespace kilnray;
 using Clock = std::chrono::steady_clock;
 
 namespace {

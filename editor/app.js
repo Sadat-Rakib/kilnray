@@ -1,4 +1,4 @@
-// Prisma Studio editor controller: state sync with the live worker, viewport,
+// Kilnray Studio editor controller: state sync with the live worker, viewport,
 // picking, gizmos, scene tree, OpenPBR inspector and timeline.
 import { api, ApiError } from './src/api.js';
 import { OrbitCamera, makeProjector, unionBoxes, b64ToBytes, qconj, qrot, add, sub, len, linearToHex, hexToLinear, clamp } from './src/math.js';

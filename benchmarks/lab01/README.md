@@ -1,9 +1,9 @@
-# Prisma Lab 01 · rendering studies
+# Kilnray Lab 01 · rendering studies
 
-[Prisma Engine](../../README.md) · [Run the studies](#run-the-studies) · [Recorded data](results/)
+[Kilnray Engine](../../README.md) · [Run the studies](#run-the-studies) · [Recorded data](results/)
 
 These experiments predate [Néctar](../nectar/README.md). They use a separate
-[set of headers](include/prisma/) from Lab 01 revision `ed80f37`. The top-level
+[set of headers](include/kilnray/) from Lab 01 revision `ed80f37`. The top-level
 library does not include the lab's glass shader, fibers or fluid solver.
 
 ## Four scenes, two renderers
@@ -11,26 +11,26 @@ library does not include the lab's glass shader, fibers or fluid solver.
 Each pair shows **frame 12 of 24** (numbered from zero), at 540 × 540.
 The numbers below are medians over all 24 poses, not the time for this frame.
 
-| Scene | Blender Cycles 5.2.3 LTS | Prisma Lab 01 |
+| Scene | Blender Cycles 5.2.3 LTS | Kilnray Lab 01 |
 | --- | :---: | :---: |
-| [Coins](#coins) | ![Cycles glass discs](images/cycles-1.png) | ![Prisma glass discs](images/prisma-1.png) |
-| [Mist](#mist-and-flow) | ![Cycles granular cloud](images/cycles-2.png) | ![Prisma granular cloud](images/prisma-2.png) |
-| [Flow](#mist-and-flow) | ![Cycles moving point field](images/cycles-3.png) | ![Prisma moving point field](images/prisma-3.png) |
-| [Ruby](#ruby-and-fibers) | ![Cycles raspberry](images/cycles-0.png) | ![Prisma raspberry](images/prisma-0.png) |
+| [Coins](#coins) | ![Cycles glass discs](images/cycles-1.png) | ![Kilnray glass discs](images/kilnray-1.png) |
+| [Mist](#mist-and-flow) | ![Cycles granular cloud](images/cycles-2.png) | ![Kilnray granular cloud](images/kilnray-2.png) |
+| [Flow](#mist-and-flow) | ![Cycles moving point field](images/cycles-3.png) | ![Kilnray moving point field](images/kilnray-3.png) |
+| [Ruby](#ruby-and-fibers) | ![Cycles raspberry](images/cycles-0.png) | ![Kilnray raspberry](images/kilnray-0.png) |
 
 **Do not use these times to calculate a speedup.** The machines, thread counts,
-lighting and rendering methods differed. Prisma's clock includes input loading,
+lighting and rendering methods differed. Kilnray's clock includes input loading,
 mesh acceleration where applicable and PPM output. Cycles timed rendering and
 PNG output after import. For a same-machine experiment, see [Néctar](../nectar/README.md).
 
-| Scene | Work per frame | Cycles (ms) | Prisma (ms) |
+| Scene | Work per frame | Cycles (ms) | Kilnray (ms) |
 | --- | --- | ---: | ---: |
 | Coins | 32 samples per pixel, three color bands | 11,380.73 | 2,896.72 |
 | Mist | 85,000 points | 561.49 | 36.83 |
 | Flow | 85,000 points | 684.22 | 40.22 |
 | Ruby | 10 samples per pixel | 3,623.00 | 1,719.08 |
 
-[Prisma measurements](results/prisma.csv) use scene IDs 0–3: Ruby, Coins, Mist,
+[Kilnray measurements](results/kilnray.csv) use scene IDs 0–3: Ruby, Coins, Mist,
 Flow. Add setup and render milliseconds **per row** before taking the median.
 Cycles recorded seconds for [meshes](results/cycles-mesh.json) and
 [particles](results/cycles-particles.json). Cycles used denoising for meshes only.
@@ -39,7 +39,7 @@ Cycles recorded seconds for [meshes](results/cycles-mesh.json) and
 
 The scene named `glass` in the [generator](scene.mjs) consists of three
 coin-shaped glass discs. Their tilted rims split white highlights into colors.
-[Prisma](include/prisma/dispersion.hpp) traces red, green and blue with refractive
+[Kilnray](include/kilnray/dispersion.hpp) traces red, green and blue with refractive
 indices of 1.486, 1.520 and 1.570. Cycles rendered three passes and combined one
 channel from each. This approximates dispersion, not a continuous spectrum.
 
@@ -51,7 +51,7 @@ and a ray that misses.
 ## Mist and Flow
 
 Both start with 85,000 points. The [generator](scene.mjs) keeps point identities
-fixed as the shape moves. Prisma projects the points with depth-based shadows;
+fixed as the shape moves. Kilnray projects the points with depth-based shadows;
 Cycles renders point geometry at 10 samples per pixel. These are procedural
 motions, not the water simulation below.
 
@@ -104,7 +104,7 @@ This reads the data only. It does not download software or start Blender.
 python3 benchmarks/lab01/report.py
 ```
 
-To render new Prisma images on Linux, use GCC with C++20 and Node.js 24.
+To render new Kilnray images on Linux, use GCC with C++20 and Node.js 24.
 No npm packages are required. The water command also requires OpenMP.
 
 ```sh
@@ -119,4 +119,4 @@ Open `build/lab01/out/p1-0.ppm` for Coins. Filenames follow
 you want to keep before switching modes. Allow 200 MB for the sequence.
 The timing files in `build/lab01/` are local results, not replacements for
 the archive. The Cycles, browser, compression and language runs are historical
-records; the script reruns only the native Prisma cases listed above.
+records; the script reruns only the native Kilnray cases listed above.

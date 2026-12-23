@@ -1,7 +1,7 @@
 #pragma once
-#include <prisma/studio.hpp>
+#include <kilnray/studio.hpp>
 namespace lab {
-using namespace prisma;
+using namespace kilnray;
 // Tapered strand: two-sided, longitudinal forward lobe and a broader back lobe.
 // Reuse the same pair of sample dimensions as the skin for each softbox, so
 // cast shadows and incident directions refer to the same emitter position.

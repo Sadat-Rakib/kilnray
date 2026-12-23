@@ -18,7 +18,7 @@ A software adapter can answer only the first.
 ```sh
 make build/studio
 pnpm --dir examples/compute install --frozen-lockfile --ignore-scripts
-./prisma devices
+./kilnray devices
 python3 benchmarks/device/compare.py out/device --width 512 --spp 16 --runs 5
 ```
 
@@ -40,8 +40,8 @@ This permission is only for image validation. Software timing and speedup
 are null. For a single-scene PNG measurement, use:
 
 ```sh
-./prisma benchmark examples/studio/dial.json --device cpu --width 512 --spp 16 --runs 3
-./prisma benchmark examples/studio/dial.json --device auto --width 512 --spp 16 --runs 3
+./kilnray benchmark examples/studio/dial.json --device cpu --width 512 --spp 16 --runs 3
+./kilnray benchmark examples/studio/dial.json --device auto --width 512 --spp 16 --runs 3
 ```
 
 Add `--photo examples/studio/tabletop.json` to both for Photoreal, or

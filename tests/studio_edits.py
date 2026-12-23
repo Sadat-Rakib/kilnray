@@ -11,7 +11,7 @@ src = json.loads(s.read_text())
 expected = json.loads(s.read_text())
 rng = random.Random(7615)
 with tempfile.TemporaryDirectory() as d, subprocess.Popen(
-    ["./prisma", "live", s], text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ["./kilnray", "live", s], text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE
 ) as live:
     d = Path(d)
 
@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as d, subprocess.Popen(
         def take(cmd, out, *flags):
             report = json.loads(
                 subprocess.check_output(
-                    ["./prisma", cmd, f, "--time", str(t), "--out", out, *flags]
+                    ["./kilnray", cmd, f, "--time", str(t), "--out", out, *flags]
                 )
             )
             assert report["ok"]

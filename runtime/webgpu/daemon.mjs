@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prisma Engine v2 persistent WebGPU runtime daemon (JSONL stdin/stdout).
+// Kilnray Engine v2 persistent WebGPU runtime daemon (JSONL stdin/stdout).
 // Keeps GPUAdapter, GPUDevice, compiled WGSL modules, render/compute pipelines,
 // and persistent scene/accumulation buffers alive across edits.
 // Supports Node `webgpu` (Dawn) or headless Chromium WebGPU (--browser-webgpu).
@@ -152,8 +152,8 @@ export class PersistentWebGpuRuntime {
     this.coldInitMs = roundMs(t0);
 
     const tc = performance.now();
-    this.pbrModule = this.device.createShaderModule({ label: 'prisma_pbr_raster', code: PBR_WGSL });
-    this.ptModule = this.device.createShaderModule({ label: 'prisma_pathtrace', code: PATHTRACE_WGSL });
+    this.pbrModule = this.device.createShaderModule({ label: 'kilnray_pbr_raster', code: PBR_WGSL });
+    this.ptModule = this.device.createShaderModule({ label: 'kilnray_pathtrace', code: PATHTRACE_WGSL });
 
     this.renderPipeline = await this.device.createRenderPipelineAsync({
       layout: 'auto',
@@ -886,7 +886,7 @@ export class PersistentWebGpuRuntime {
 
 export function findChromeBinary() {
   const candidates = [
-    process.env.PRISMA_CHROME,
+    process.env.KILNRAY_CHROME,
     '/usr/bin/google-chrome',
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
@@ -912,7 +912,7 @@ const bytesToB64 = u8 => {
   return btoa(out);
 };
 
-window.__prisma = {
+window.__kilnray = {
   device: null, adapterInfo: null, isSoftware: false,
   deviceInitCount: 0, pipelineCompileCount: 0,
   coldInitMs: 0, pipelineCompileMs: 0, uploadMs: 0,
@@ -941,8 +941,8 @@ window.__prisma = {
     this.coldInitMs = roundMs(t0);
 
     const tc = performance.now();
-    const pbrMod = this.device.createShaderModule({ label: 'prisma_pbr_raster', code: PBR_WGSL });
-    const ptMod = this.device.createShaderModule({ label: 'prisma_pathtrace', code: PT_WGSL });
+    const pbrMod = this.device.createShaderModule({ label: 'kilnray_pbr_raster', code: PBR_WGSL });
+    const ptMod = this.device.createShaderModule({ label: 'kilnray_pathtrace', code: PT_WGSL });
     this.renderPipeline = await this.device.createRenderPipelineAsync({
       layout: 'auto',
       vertex: {
@@ -1233,7 +1233,7 @@ export class ChromiumWebGpuRuntime {
 
   async init() {
     if (this.ws) {
-      const info = await this.#eval(`window.__prisma.init(${JSON.stringify(this.allowSoftware)})`);
+      const info = await this.#eval(`window.__kilnray.init(${JSON.stringify(this.allowSoftware)})`);
       this.initMeta = info;
       return info;
     }
@@ -1245,7 +1245,7 @@ export class ChromiumWebGpuRuntime {
     });
     await new Promise(r => this.server.listen(0, '127.0.0.1', r));
     const url = `http://127.0.0.1:${this.server.address().port}/`;
-    this.profileDir = mkdtempSync(join(tmpdir(), 'prisma-wgpu-'));
+    this.profileDir = mkdtempSync(join(tmpdir(), 'kilnray-wgpu-'));
     const debugPort = 20000 + Math.floor(Math.random() * 10000);
     const args = [
       '--headless=new',
@@ -1273,11 +1273,11 @@ export class ChromiumWebGpuRuntime {
     await new Promise((res, rej) => { this.ws.onopen = res; this.ws.onerror = rej; });
     await this.#cdp('Page.navigate', { url });
     for (let i = 0; i < 40; i++) {
-      const ready = await this.#eval('Boolean(window.__prisma)');
+      const ready = await this.#eval('Boolean(window.__kilnray)');
       if (ready) break;
       await new Promise(r => setTimeout(r, 100));
     }
-    const info = await this.#eval(`window.__prisma.init(${JSON.stringify(this.allowSoftware)})`);
+    const info = await this.#eval(`window.__kilnray.init(${JSON.stringify(this.allowSoftware)})`);
     this.initMeta = info;
     return info;
   }
@@ -1333,7 +1333,7 @@ export class ChromiumWebGpuRuntime {
       triangles: Buffer.from(this.scene.triangleBytes).toString('base64'),
       camera: Buffer.from(packCamera(this.scene.camera, w, h, 0)).toString('base64'),
     };
-    const r = await this.#eval(`window.__prisma.upload(${JSON.stringify(payload)})`);
+    const r = await this.#eval(`window.__kilnray.upload(${JSON.stringify(payload)})`);
     return { ...r, scene_stats: this.scene.stats(), reused_device: true, reused_pipelines: true };
   }
 
@@ -1345,12 +1345,12 @@ export class ChromiumWebGpuRuntime {
     const ranges = this.scene.instanceDirty.flush(this.scene.instanceBytes).map(r => ({
       offset: r.offsetBytes, b64: Buffer.from(r.data).toString('base64'), bytes: r.lengthBytes,
     }));
-    const r = await this.#eval(`window.__prisma.patchRange('instances', ${JSON.stringify(ranges.map(x => ({ offset: x.offset, b64: x.b64 })))})`);
+    const r = await this.#eval(`window.__kilnray.patchRange('instances', ${JSON.stringify(ranges.map(x => ({ offset: x.offset, b64: x.b64 })))})`);
     let tlasBytes = 0;
     if (needTlas) {
       const tp = this.scene.refitTlasOnly();
       if (tp.data.byteLength > 0) {
-        await this.#eval(`window.__prisma.patchRange('bvhNodes', ${JSON.stringify([{ offset: tp.offsetBytes, b64: Buffer.from(tp.data).toString('base64') }])})`);
+        await this.#eval(`window.__kilnray.patchRange('bvhNodes', ${JSON.stringify([{ offset: tp.offsetBytes, b64: Buffer.from(tp.data).toString('base64') }])})`);
         tlasBytes = tp.data.byteLength;
       }
     }
@@ -1364,7 +1364,7 @@ export class ChromiumWebGpuRuntime {
     const ranges = this.scene.materialDirty.flush(this.scene.materialBytes).map(r => ({
       offset: r.offsetBytes, b64: Buffer.from(r.data).toString('base64'),
     }));
-    const r = await this.#eval(`window.__prisma.patchRange('materials', ${JSON.stringify(ranges)})`);
+    const r = await this.#eval(`window.__kilnray.patchRange('materials', ${JSON.stringify(ranges)})`);
     return { ...r, patched_count: patches.length, dirty_ranges: ranges.length, full_material_buffer_bytes: this.scene.materialBytes.byteLength, accum_reset: true };
   }
 
@@ -1372,7 +1372,7 @@ export class ChromiumWebGpuRuntime {
     await this.init();
     this.scene.setCamera(params.camera ?? params);
     const b64 = Buffer.from(packCamera(this.scene.camera, this.width || 512, this.height || 512, 0)).toString('base64');
-    const r = await this.#eval(`window.__prisma.writeCamera(${JSON.stringify(b64)})`);
+    const r = await this.#eval(`window.__kilnray.writeCamera(${JSON.stringify(b64)})`);
     return { ...r, accum_reset: true };
   }
 
@@ -1390,7 +1390,7 @@ export class ChromiumWebGpuRuntime {
       camera: Buffer.from(packCamera(this.scene.camera, w, h, 0)).toString('base64'),
       film: Buffer.from(packFilmHeader({ ...this.scene.film, width: w, height: h, exposure_ev: params.exposure_ev ?? this.scene.film.exposure_ev ?? 0 }, 0, 1, 0, 0, 0, 0n)).toString('base64'),
     };
-    return this.#eval(`window.__prisma.renderRaster(${JSON.stringify(payload)})`);
+    return this.#eval(`window.__kilnray.renderRaster(${JSON.stringify(payload)})`);
   }
 
   async renderPathtrace(params = {}) {
@@ -1412,11 +1412,11 @@ export class ChromiumWebGpuRuntime {
         aovs: AOV.BEAUTY | AOV.INSTANCE_ID,
       }, 0, deltaSpp, params.seed ?? 0, 0, 0, 0n)).toString('base64'),
     };
-    return this.#eval(`window.__prisma.renderPathtrace(${JSON.stringify(payload)})`);
+    return this.#eval(`window.__kilnray.renderPathtrace(${JSON.stringify(payload)})`);
   }
 
   async readbackRgba(params = {}) {
-    const r = await this.#eval(`window.__prisma.readback(${JSON.stringify(params.mode ?? '')})`);
+    const r = await this.#eval(`window.__kilnray.readback(${JSON.stringify(params.mode ?? '')})`);
     const rgba = Buffer.from(r.rgba_base64, 'base64');
     this.lastRgba = new Uint8Array(rgba);
     if (params.out_path) writeFileSync(params.out_path, rgba);
@@ -1443,7 +1443,7 @@ export class ChromiumWebGpuRuntime {
     if (!this.ws) {
       return { ok: true, runtime: 'chromium-webgpu', backend: 'browser-dawn', device_init_count: 0, pipeline_compile_count: 0, reused_device: false, reused_pipelines: false, rss_mib: Math.round((process.memoryUsage().rss / (1024 * 1024)) * 100) / 100 };
     }
-    const s = await this.#eval(`(() => { const p = window.__prisma; return {
+    const s = await this.#eval(`(() => { const p = window.__kilnray; return {
       cold_init_ms: p.coldInitMs, pipeline_compile_ms: p.pipelineCompileMs, upload_ms: p.uploadMs,
       last_upload_bytes: p.lastUploadBytes, total_upload_bytes: p.totalUploadBytes, dirty_patch_count: p.dirtyPatchCount,
       frame_ms: p.lastFrameMs, raster_frame_ms: p.rasterFrameMs, pathtrace_frame_ms: p.pathtraceFrameMs,

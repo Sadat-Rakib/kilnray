@@ -1,6 +1,14 @@
 # Changelog
 
+Entries below the rename describe work done upstream as
+[Prisma Engine](https://github.com/Mdx2025/prisma-render), shown with the new names.
+
 ## Unreleased
+
+- 2026-12-23 · Rename Prisma Engine to Kilnray: the `./kilnray` command, the
+  `kilnray` namespace and include directory, `KILNRAY_*` macros and variables,
+  and the `kilnrayStudio` GLB key. GLB files exported by Prisma Studio carry the
+  old key and import as plain models. Pixels are unchanged. Add a landing page in `site/`.
 
 - 2026-12-22 · `"smooth": true` now draws a curve through the points of a `lathe`
   instead of only blending its shading, and works on `sweep`. Sharp corners stay
@@ -8,14 +16,14 @@
   add `scale_mm` to it, and make the `walnut` preset less orange. Scenes that use
   any of these look different from earlier versions.
 - 2026-12-22 · Extend CPU, GPU and Auto selection to Studio previews, the
-  Photoreal editor, Python and MCP. Add `prisma devices`, device-aware
+  Photoreal editor, Python and MCP. Add `kilnray devices`, device-aware
   benchmarks and [matched render comparisons](benchmarks/device/README.md).
   Reduce direction error in WebGPU sampling: the existing 72 px Espresso
   control on SwiftShader went from 2.201 to 0.160 RGB RMSE, without changing
   the CPU reference or the 1.5 limit. Keep the Dawn instance alive until the
   persistent device is destroyed. No physical GPU speedup inferred.
 
-- 2026-12-21 · Render whole glTF, GLB and OBJ scenes with `./prisma render room.glb`:
+- 2026-12-21 · Render whole glTF, GLB and OBJ scenes with `./kilnray render room.glb`:
   textures, instances, lights and camera, [straight from Blender](docs/import.md).
   Repeated objects are stored once and the size budgets are gone. Damaged or
   unsupported parts are named in `notes` instead of stopping the scene. The editor
@@ -33,20 +41,20 @@
 
 - 2026-12-21 · Add a [product guide](docs/create-a-product.md) for coding agents, a pepper mill example and `studio/views.py`, which frames a scene from four sides and writes matching light files.
 
-- 2026-12-21 · License Prisma under [Apache 2.0](LICENSE) and credit the [bundled third-party assets](THIRD_PARTY.md).
+- 2026-12-21 · License Kilnray under [Apache 2.0](LICENSE) and credit the [bundled third-party assets](THIRD_PARTY.md).
 
 - Trace rays through an eight-wide BVH on x86-64 and arm64, with the same hits as the binary tree. Add `make tuned`, a profile-guided worker. Same pixels, less time: see [benchmarks/v3](benchmarks/v3/README.md).
 - Add opt-in Photoreal settings: blue-noise sampling, Intel Open Image Denoise at run time, albedo-aware filtering, a noise target, AgX and Khronos Neutral curves, glare, metal energy compensation and edge tint, rough glass and dispersion.
-- Add `prisma animate`: PNG sequences with motion blur and camera paths.
+- Add `kilnray animate`: PNG sequences with motion blur and camera paths.
 - Add `--device auto|cpu|gpu`: Photoreal on Metal, Vulkan or D3D12 through WebGPU, with HDR environments. The CPU stays the default. Checked against the CPU on a software adapter; not yet timed on a physical GPU.
 - Fix the WGSL noise hash (sum instead of xor) and an out-of-lifetime sample reference.
 
-- 2026-12-21 · C++ library and examples: add [Prisma Portrait](docs/portrait.md): optional C++20 profiles, reference projection, skin finish, guided ribbon hair and coverage diagnostics. The synthetic Mira example includes CPU checks and a matched benchmark.
+- 2026-12-21 · C++ library and examples: add [Kilnray Portrait](docs/portrait.md): optional C++20 profiles, reference projection, skin finish, guided ribbon hair and coverage diagnostics. The synthetic Mira example includes CPU checks and a matched benchmark.
 
 - Add opt-in Studio CPU path tracing via `--photo` and JSONL: sampled area lights and HDR panoramas, indirect illumination, GGX shading, local texture maps, vertex displacement, thin-lens focus and optional guided filtering. Keep Fast as the default.
 - Add three Espresso V2 takes, an unchanged-geometry control with Cycles, and `make check-photo`.
 
-- Add Prisma Studio: C++ procedural solids, named JSON parts and transforms, transactional live edits, bounds inspection and warm preview timings. Optional Manifold booleans are isolated from the core.
+- Add Kilnray Studio: C++ procedural solids, named JSON parts and transforms, transactional live edits, bounds inspection and warm preview timings. Optional Manifold booleans are isolated from the core.
 - Export animated GLB with recoverable Studio source, grouped OBJ, PNG and linear float OpenEXR. Add nine material presets, directional highlights and a thin clearcoat.
 - Add Lab 03 Espresso with two finishes, verified through-bores, a mechanical sequence, an offline 3D viewer, CPU measurements and progressive WebGPU checks.
 
@@ -69,5 +77,5 @@
 
 - Add a reusable damped camera and an interactive Berry POP preview with switchable procedural HDR studio lighting. Share both fruit meshes with the CPU exporter.
 
-- Extract the Prisma CPU renderer as a C++20 library with mesh traversal, softboxes, gel shading, orthographic sampling and PPM output.
+- Extract the Kilnray CPU renderer as a C++20 library with mesh traversal, softboxes, gel shading, orthographic sampling and PPM output.
 - Add the Berry POP example and deterministic CPU tests.

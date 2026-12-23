@@ -1,6 +1,6 @@
 # Knot · from a curve to a turntable
 
-[Prisma](../README.md) · [Setup](setup.md) · [C++ source](../examples/knot/main.cpp)
+[Kilnray](../README.md) · [Setup](setup.md) · [C++ source](../examples/knot/main.cpp)
 
 ![A glazed trefoil rotates under fixed lights](knot.webp)
 
@@ -32,7 +32,7 @@ count. Allow about 14 MiB for the 48 raw frames at 320 × 320, plus the OBJ.
 - `knot.obj` is the unposed mesh, with one normal per vertex. The first rendered
   frame adds a tilt. Importing the OBJ alone will not reproduce the studio.
 - `frame-000.ppm` through `frame-047.ppm` are binary RGB images in the spin
-  directory. A still uses the same first pose. No video encoder runs in Prisma.
+  directory. A still uses the same first pose. No video encoder runs in Kilnray.
 
 With FFmpeg installed, convert the still to PNG and encode the two-second spin:
 
@@ -71,7 +71,7 @@ lights and camera unchanged, and compare the same frame before and after.*
 
 ## Export another mesh
 
-Include `<prisma/obj.hpp>` and call `prisma::writeObj(mesh, "model.obj");`
+Include `<kilnray/obj.hpp>` and call `kilnray::writeObj(mesh, "model.obj");`
 after adding faces. No `build()` is required for export. The destination's parent
 must exist. The writer replaces the named file, writes all triangles and positions,
 and includes normalized vertex normals only if the mesh supplies a complete set.

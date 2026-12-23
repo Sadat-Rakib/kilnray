@@ -8,7 +8,7 @@ import sys
 import tempfile
 import zlib
 
-cli = Path("prisma").resolve()
+cli = Path("kilnray").resolve()
 photo_cli = [sys.executable, Path("studio/export_photo.py").resolve()]
 
 

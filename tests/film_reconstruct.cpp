@@ -1,5 +1,5 @@
-#include <prisma/exr.hpp>
-#include <prisma/reconstruct.hpp>
+#include <kilnray/exr.hpp>
+#include <kilnray/reconstruct.hpp>
 
 #include <bit>
 #include <cmath>
@@ -13,10 +13,10 @@
 
 namespace {
 
-using prisma::V;
-using namespace prisma::aov;
-using namespace prisma::exr;
-using namespace prisma::reconstruct;
+using kilnray::V;
+using namespace kilnray::aov;
+using namespace kilnray::exr;
+using namespace kilnray::reconstruct;
 
 void require(bool cond, const char *msg) {
   if (!cond)
@@ -28,9 +28,9 @@ bool bits_equal(float a, float b) {
 }
 
 float det_noise(uint32_t x, uint32_t y, uint32_t s, uint32_t seed) {
-  uint32_t h = prisma::hash32(x * 73856093u ^ y * 19349663u ^ s * 83492791u ^ seed);
+  uint32_t h = kilnray::hash32(x * 73856093u ^ y * 19349663u ^ s * 83492791u ^ seed);
   // Zero-mean pseudo-random value in [-1, 1].
-  return prisma::u01(h) * 2.f - 1.f;
+  return kilnray::u01(h) * 2.f - 1.f;
 }
 
 float det_gauss_approx(uint32_t x, uint32_t y, uint32_t s, uint32_t seed) {
@@ -64,7 +64,7 @@ Film make_multiaov_test_film(uint32_t w, uint32_t h) {
         AovSample smp;
         smp.beauty = (x <= 1 && y == 0) ? base : (base + V{s * 0.125f, -s * 0.0625f, s * 0.03125f});
         smp.albedo = {0.2f + 0.6f * u, 0.8f - 0.5f * v, 0.35f};
-        smp.shading_normal = prisma::unit(V{u - 0.5f, v - 0.5f, 1.f});
+        smp.shading_normal = kilnray::unit(V{u - 0.5f, v - 0.5f, 1.f});
         smp.geo_normal = {0.f, 0.f, 1.f};
         smp.depth = 1.5f + 8.0f * u + 2.0f * v;
         smp.motion_vector = {(u - 0.5f) * 6.f, (v - 0.5f) * -4.f};
@@ -132,7 +132,7 @@ void test_exr_roundtrip() {
 
   // File write/read round-trip.
   const std::filesystem::path tmp =
-      std::filesystem::temp_directory_path() / "prisma_test_film_roundtrip.exr";
+      std::filesystem::temp_directory_path() / "kilnray_test_film_roundtrip.exr";
   write_film_exr(tmp.string(), film);
   const Image from_file = read_exr(tmp.string());
   std::error_code ec;
@@ -197,7 +197,7 @@ void test_adaptive_sampling() {
     const V base = gt_color(x, y);
     const float amp = in_box ? 0.35f : 0.004f;
     AovSample smp;
-    smp.beauty = prisma::vmax(base + V(det_gauss_approx(x, y, s, 42u) * amp), V(0.f));
+    smp.beauty = kilnray::vmax(base + V(det_gauss_approx(x, y, s, 42u) * amp), V(0.f));
     smp.albedo = base;
     smp.shading_normal = {0.f, 0.f, 1.f};
     smp.depth = in_box ? 2.5f : 0.f;
@@ -308,7 +308,7 @@ void test_atrous_denoiser() {
       gt[i] = left ? V{0.85f, 0.25f, 0.15f} : V{0.10f, 0.35f, 0.80f};
       const float sigma = 0.18f;
       fb.beauty[i] =
-          prisma::vmax(gt[i] + V(det_gauss_approx(x, y, 0u, 99u) * sigma,
+          kilnray::vmax(gt[i] + V(det_gauss_approx(x, y, 0u, 99u) * sigma,
                                  det_gauss_approx(x, y, 1u, 99u) * sigma,
                                  det_gauss_approx(x, y, 2u, 99u) * sigma),
                        V(0.f));
@@ -468,7 +468,7 @@ void test_oidn_fallback_and_pfm() {
 
   // PFM bit-exact round-trip including HDR > 100.
   const std::filesystem::path pfm_path =
-      std::filesystem::temp_directory_path() / "prisma_test_oidn_bridge.pfm";
+      std::filesystem::temp_directory_path() / "kilnray_test_oidn_bridge.pfm";
   pfm::write_pfm(pfm_path.string(), fb.width, fb.height, fb.beauty);
   const std::vector<V> loaded = pfm::read_pfm(pfm_path.string(), fb.width, fb.height);
   std::error_code ec;

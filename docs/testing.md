@@ -88,7 +88,7 @@ After [optional CSG setup](studio.md#booleans-optional), `make check-csg`
 checks known solid volumes, a through-cut and an empty intersection.
 For [WebGPU](compute.md#studio), use `python3 tests/studio_gpu.py`. For the
 [offline assembly viewer](../benchmarks/espresso/README.md#offline-viewer)
-run `node tests/espresso-view.cjs build/espresso/Prisma-Espresso.html` after
+run `node tests/espresso-view.cjs build/espresso/Kilnray-Espresso.html` after
 bundling with Playwright available as described under [Viewer](#viewer).
 The viewer test switches both finishes, checks both embedded downloads against
 disk, exercises movement and controls, and simulates unavailable WebGL 2.
@@ -105,7 +105,7 @@ process, never an open project. It uses an empty scene for each import.
 
 ```sh
 s=benchmarks/espresso/espresso.json
-for t in 0 3 4; do ./prisma inspect "$s" --time "$t"; done > build/espresso/inspection.jsonl
+for t in 0 3 4; do ./kilnray inspect "$s" --time "$t"; done > build/espresso/inspection.jsonl
 blender --background --factory-startup --python-exit-code 1 --python tests/espresso_blender.py -- build/espresso
 ```
 
@@ -212,7 +212,7 @@ This is a record of the guide validation, not a live CI badge.
 | Berry POP | Both 640 × 640 renders matched every reference RGB channel; 320 × 320 macro rendered |
 | Chromium | Mobile (390 × 844) and desktop (1280 × 800) captures inspected; interaction checks passed on Ubuntu 24.04 |
 | Néctar archive | Six CSV rows regenerated exactly from timestamps |
-| Néctar native still | 1080 × 1080 RGB matched the archived Prisma PNG exactly |
+| Néctar native still | 1080 × 1080 RGB matched the archived Kilnray PNG exactly |
 
 The native still check does not benchmark Blender. [Recorded paired runs](../benchmarks/nectar/README.md#recorded-runs)
 are separate evidence. Native Windows, WSL and macOS were not exercised in this validation.

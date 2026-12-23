@@ -33,4 +33,4 @@ angles in radians. The controller smooths motion during drag (36 ms) and
 release (78 ms), honors reduced motion and stops scheduling frames at rest.
 Call `update()` when lighting changes and `dispose()` on unmount.
 
-[Viewer tests](testing.md#viewer) · [Back to Prisma](../README.md)
+[Viewer tests](testing.md#viewer) · [Back to Kilnray](../README.md)

@@ -50,12 +50,12 @@ def report(filename, width):
             control["model"],
             width,
             "· samples / median s / RGB MAE / crop MAE / RMSE"
-            + (" / peak RSS MiB (Prisma upper bound)" if width == 1024 else ""),
+            + (" / peak RSS MiB (Kilnray upper bound)" if width == 1024 else ""),
         )
         samples = (64, 96, 128) if width == 384 else (64, 96, 112, 128)
-        expected = [("Cycles", 64)] + [("Prisma", spp) for spp in samples]
+        expected = [("Cycles", 64)] + [("Kilnray", spp) for spp in samples]
         if control["model"] == "original":
-            expected.extend(("Prisma", spp) for spp in (144, 192, 256))
+            expected.extend(("Kilnray", spp) for spp in (144, 192, 256))
         assert [(r["engine"], r["spp"]) for r in control["observations"]] == expected
         for row in control["observations"]:
             assert len(row["seconds"]) == row["threads"] == 3
@@ -84,7 +84,7 @@ def report(filename, width):
             )
             total = m["cli_peak_kib"] + m["worker_peak_kib"]
             print(
-                f'Peak RSS (MiB): Prisma <= {total / 1024:.1f}, '
+                f'Peak RSS (MiB): Kilnray <= {total / 1024:.1f}, '
                 f'Blender {m["blender_peak_kib"] / 1024:.1f}'
             )
     return archive

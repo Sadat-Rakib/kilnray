@@ -7,16 +7,16 @@
 #include <iostream>
 #include <limits>
 #include <memory>
-#include <prisma/curves.hpp>
-#include <prisma/deform.hpp>
-#include <prisma/wire_scene.hpp>
+#include <kilnray/curves.hpp>
+#include <kilnray/deform.hpp>
+#include <kilnray/wire_scene.hpp>
 #include <random>
 #include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
 
-using namespace prisma;
+using namespace kilnray;
 
 namespace {
 
@@ -515,7 +515,7 @@ void test_catmull_clark() {
     prev_err = err;
   }
   check(prev_err < 1e-3f, "Catmull-Clark level 4 corner radius error must be < 1e-3");
-  auto tri_mesh = cur.to_prisma_mesh(true);
+  auto tri_mesh = cur.to_kilnray_mesh(true);
   check(!tri_mesh->faces.empty() && cur.surface_area() > 0.0,
         "Catmull-Clark triangulated mesh has positive area");
 
@@ -555,7 +555,7 @@ void test_catmull_clark() {
   auto unif = deform::subdivide_catmull_clark(mixed, 2);
   check(adap.faces.size() < unif.faces.size(),
         "adaptive subdivision should produce fewer faces than uniform refinement");
-  check(adap.to_prisma_mesh(true)->faces.size() > mixed.faces.size(),
+  check(adap.to_kilnray_mesh(true)->faces.size() > mixed.faces.size(),
         "adaptive subdivision still refines curved region");
   std::cout << "PASS Catmull-Clark convergence (corner_err=" << prev_err
             << ", adaptive_faces=" << adap.faces.size() << " < uniform=" << unif.faces.size()

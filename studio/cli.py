@@ -1,4 +1,4 @@
-"""Prisma Studio. One-shot actions and a transactional JSON Lines editing session."""
+"""Kilnray Studio. One-shot actions and a transactional JSON Lines editing session."""
 
 import argparse
 from hashlib import sha256

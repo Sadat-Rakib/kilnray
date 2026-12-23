@@ -1,4 +1,4 @@
-#include "prisma/accel.hpp"
+#include "kilnray/accel.hpp"
 #include <cassert>
 #include <cmath>
 #include <iostream>
@@ -6,7 +6,7 @@
 #include <random>
 #include <vector>
 
-using namespace prisma;
+using namespace kilnray;
 
 namespace {
 

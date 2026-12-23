@@ -1,5 +1,5 @@
 #pragma once
-#include <prisma/dynamics.hpp>
+#include <kilnray/dynamics.hpp>
 #include <string>
 #include <map>
 #include <variant>
@@ -8,7 +8,7 @@ namespace workbench {
 // Bounded checkpoints keyed by the entire local simulation specification
 // except for time. Never depend on object identity or render request order.
 struct Checkpoints {
-  using State = std::variant<prisma::dynamics::Cloth, prisma::dynamics::Liquid>;
+  using State = std::variant<kilnray::dynamics::Cloth, kilnray::dynamics::Liquid>;
   struct Entry {
     int tick;
     State state;
@@ -30,9 +30,9 @@ struct Checkpoints {
   }
 };
 template <class Reader>
-prisma::Mesh simulation(const std::string &kind, int resolution, Reader &r, Checkpoints *cache) {
-  using namespace prisma;
-  using namespace prisma::dynamics;
+kilnray::Mesh simulation(const std::string &kind, int resolution, Reader &r, Checkpoints *cache) {
+  using namespace kilnray;
+  using namespace kilnray::dynamics;
   if (kind == "sculpt") {
     float blend = r.number();
     std::vector<sculpt::Brush> brushes(r.count());

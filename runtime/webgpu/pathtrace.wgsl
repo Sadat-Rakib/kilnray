@@ -1,9 +1,9 @@
-// Prisma Engine v2 Phase B progressive TLAS/BLAS path tracer.
+// Kilnray Engine v2 Phase B progressive TLAS/BLAS path tracer.
 // Exact ABI counterpart: examples/compute/scene_abi.wgsl (ABI version 1).
 // Guarantees <= 8 storage buffers per stage (WebGPU core limit compatible).
 // Separates linear progressive accumulation (trace_main) from display tone mapping (tonemap_main).
 
-const PRISMA_ABI_VERSION: u32 = 1u;
+const KILNRAY_ABI_VERSION: u32 = 1u;
 const PI: f32 = 3.14159265359;
 const MISS: u32 = 0xffffffffu;
 

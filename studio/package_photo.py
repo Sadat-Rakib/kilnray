@@ -62,7 +62,7 @@ def package(args):
         )
         subprocess.run(
             [
-                STUDIO.parent / "prisma",
+                STUDIO.parent / "kilnray",
                 "render",
                 *inputs,
                 "--out",

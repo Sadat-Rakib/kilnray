@@ -2,7 +2,7 @@
 # SSE2 or NEON pairs otherwise. Use `make ARCH=` for a portable binary.
 ARCH ?= $(shell $(CXX) -march=native -x c++ -E /dev/null >/dev/null 2>&1 && echo -march=native)
 CXXFLAGS ?= -std=c++20 -O3 -ffp-contract=off -fno-math-errno $(ARCH) -Wall -Wextra -Wpedantic
-HEADERS := $(wildcard include/prisma/*.hpp)
+HEADERS := $(wildcard include/kilnray/*.hpp)
 EX := examples/berry-pop
 
 .PHONY: all meshes check demo
@@ -119,7 +119,7 @@ check-accel: build/test-accel build/bench-instancing
 # === /scene-accel ===
 
 # === assets-gltf ===
-build/test-wire-scene: tests/wire_scene.cpp include/prisma/wire_scene.hpp $(HEADERS) | build
+build/test-wire-scene: tests/wire_scene.cpp include/kilnray/wire_scene.hpp $(HEADERS) | build
 	$(CXX) $(CXXFLAGS) -Iinclude -pthread $< -o $@
 
 .PHONY: check-assets
@@ -146,10 +146,10 @@ check-webgpu-runtime:
 # === /webgpu-runtime ===
 
 # === film-reconstruction ===
-build/test-film: tests/film_reconstruct.cpp include/prisma/exr.hpp include/prisma/reconstruct.hpp $(HEADERS) | build
+build/test-film: tests/film_reconstruct.cpp include/kilnray/exr.hpp include/kilnray/reconstruct.hpp $(HEADERS) | build
 	$(CXX) $(CXXFLAGS) -Iinclude -pthread $< -o $@
 
-build/bench-temporal: benchmarks/film/temporal_bench.cpp include/prisma/reconstruct.hpp $(HEADERS) | build
+build/bench-temporal: benchmarks/film/temporal_bench.cpp include/kilnray/reconstruct.hpp $(HEADERS) | build
 	$(CXX) $(CXXFLAGS) -Iinclude -pthread $< -o $@
 
 .PHONY: check-film
@@ -159,10 +159,10 @@ check-film: build/test-film build/bench-temporal
 # === /film-reconstruction ===
 
 # === geometry-animation ===
-build/test-geoanim: tests/geoanim.cpp include/prisma/curves.hpp include/prisma/deform.hpp $(HEADERS) | build
+build/test-geoanim: tests/geoanim.cpp include/kilnray/curves.hpp include/kilnray/deform.hpp $(HEADERS) | build
 	$(CXX) $(CXXFLAGS) -Iinclude -pthread $< -o $@
 
-build/bench-geoanim: benchmarks/geoanim/geoanim_bench.cpp include/prisma/curves.hpp include/prisma/deform.hpp $(HEADERS) | build
+build/bench-geoanim: benchmarks/geoanim/geoanim_bench.cpp include/kilnray/curves.hpp include/kilnray/deform.hpp $(HEADERS) | build
 	$(CXX) $(CXXFLAGS) -Iinclude -pthread $< -o $@
 
 .PHONY: check-geoanim

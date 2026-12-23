@@ -1,7 +1,7 @@
 #include "number.hpp"
 #include "studio.hpp"
-#include <prisma/obj.hpp>
-#include <prisma/render.hpp>
+#include <kilnray/obj.hpp>
+#include <kilnray/render.hpp>
 #include <chrono>
 #include <iostream>
 #include <sstream>
@@ -106,6 +106,6 @@ int main(int argc, char **argv) try {
   log.close();
   std::cout << subject << ": " << frames << " frame(s) in " << dir << '\n';
 } catch (const std::exception &e) {
-  std::cerr << "Prisma: " << e.what() << '\n';
+  std::cerr << "Kilnray: " << e.what() << '\n';
   return 1;
 }

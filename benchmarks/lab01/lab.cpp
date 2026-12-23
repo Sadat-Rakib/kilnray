@@ -2,8 +2,8 @@
 #include <chrono>
 #include <iostream>
 #include <memory>
-#include <prisma/render.hpp>
-using namespace prisma;
+#include <kilnray/render.hpp>
+using namespace kilnray;
 using namespace std;
 using namespace lab;
 static_assert(sizeof(V) == 12);

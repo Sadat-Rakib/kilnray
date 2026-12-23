@@ -307,7 +307,7 @@ class Scene:
             src = Path(d) / "scene.json"
             self.save(src)
             cmd = [
-                ROOT / "prisma",
+                ROOT / "kilnray",
                 "render",
                 src,
                 "--out",

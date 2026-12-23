@@ -1,9 +1,9 @@
-#include <prisma/geometry.hpp>
+#include <kilnray/geometry.hpp>
 #include <cassert>
 #include <iostream>
 #include <map>
-using namespace prisma;
-using namespace prisma::geometry;
+using namespace kilnray;
+using namespace kilnray::geometry;
 
 // Weld positions, not normals. Every edge must be traversed once each way.
 static void solidMesh(const Mesh &m, int holes = 0) {

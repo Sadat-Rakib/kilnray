@@ -63,7 +63,7 @@ Compare your own shot before choosing.
 
 One EPYC 7413 thread, one ray per call, identical rays. Embree 4.5.0 used its
 high-quality builder. `make bench-embree EMBREE=/path/to/embree` repeats it.
-Millions of rays per second, Prisma / Embree:
+Millions of rays per second, Kilnray / Embree:
 
 | Rays | morning | studio | macro |
 | :--- | ---: | ---: | ---: |
@@ -80,7 +80,7 @@ closest distances differed by more than 0.1%, on grazing edges.
 ```sh
 make tuned
 python3 -m pip install numpy
-PRISMA_OIDN=/path/to/libOpenImageDenoise.so.2 \
+KILNRAY_OIDN=/path/to/libOpenImageDenoise.so.2 \
   python3 benchmarks/v3/bench.py out/v3 --reference 2 --before /path/to/previous/build/studio
 python3 benchmarks/v3/report.py out/v3/results.json
 ```

@@ -1,7 +1,7 @@
 """Time and error of Photoreal settings against a high-sample reference.
 
 python3 benchmarks/v3/bench.py OUT [--before WORKER] [--width 1024] [--workers 16]
-Needs NumPy. OIDN rows need PRISMA_OIDN. Times include filtering and film, not
+Needs NumPy. OIDN rows need KILNRAY_OIDN. Times include filtering and film, not
 scene building. References use other random seeds than every measured row.
 """
 
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     w = args.width
-    neural = "PRISMA_OIDN" in os.environ
+    neural = "KILNRAY_OIDN" in os.environ
     cli.export.exr = lambda _, body: bytes(body)
     results = []
     for shot in args.shots.split(","):

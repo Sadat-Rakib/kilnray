@@ -1,6 +1,6 @@
-# Set up Prisma
+# Set up Kilnray
 
-[Back to Prisma](../README.md) · [First scene](scenes.md) · [Troubleshooting](testing.md)
+[Back to Kilnray](../README.md) · [First scene](scenes.md) · [Troubleshooting](testing.md)
 
 Choose the smallest toolchain for your task. The core does not need the Berry POP
 dependencies. The benchmarks are separate from both.
@@ -58,8 +58,8 @@ pnpm and Python there too, rather than mixing Windows executables with WSL.
 The public repository can be cloned over HTTPS without a GitHub account.
 
 ```sh
-git clone --branch dev https://github.com/Mdx2025/prisma-render.git
-cd prisma-render
+git clone https://github.com/Sadat-Rakib/kilnray.git
+cd kilnray
 make check
 ```
 

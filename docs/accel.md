@@ -1,6 +1,6 @@
-# Prisma BLAS/TLAS Acceleration (`include/prisma/accel.hpp`)
+# Kilnray BLAS/TLAS Acceleration (`include/kilnray/accel.hpp`)
 
-Header-only C++20 two-level acceleration structure (`prisma::accel`) supporting
+Header-only C++20 two-level acceleration structure (`kilnray::accel`) supporting
 true geometry instancing with zero triangle duplication, selective refit,
 automatic SAH degradation rebuilds, and Wave 0 GPU ABI export.
 
@@ -9,8 +9,8 @@ automatic SAH degradation rebuilds, and Wave 0 GPU ABI export.
 - **Standalone header-only:** compiles with
   `-std=c++20 -O3 -ffp-contract=off -Wall -Wextra -Wpedantic -pthread` and zero
   external dependencies.
-- **`Blas`:** wraps `std::shared_ptr<const prisma::Mesh>` (and preserves an
-  optional mutable handle when constructed from `std::shared_ptr<prisma::Mesh>`
+- **`Blas`:** wraps `std::shared_ptr<const kilnray::Mesh>` (and preserves an
+  optional mutable handle when constructed from `std::shared_ptr<kilnray::Mesh>`
   so `build()` / `refit()` run in-place without copying triangles). Exposes
   local bounds, unique triangle count, `trace<any>()`, and `pack_header()`
   (`GpuBvhHeader` with `meta[0] == 0`).
@@ -26,7 +26,7 @@ automatic SAH degradation rebuilds, and Wave 0 GPU ABI export.
 - **Negative / mirror scale:** `upper3x3_det(transform) < 0` sets
   `InstanceHit::mirrored = true`. Transforming normals via `normal_matrix`
   (`(M^-1)^T`) keeps outward normals aligned without flipping them inward.
-- **Selective refit and SAH monitoring:** `sync(const prisma::scene::Scene &)`
+- **Selective refit and SAH monitoring:** `sync(const kilnray::scene::Scene &)`
   compares geometry/instance versions, visibility, and masks (mutating scenes
   through `Scene` APIs such as `set_instance_transform` or `upsert_instance`
   advances `version`). When topology is unchanged, only affected leaves and
@@ -35,10 +35,10 @@ automatic SAH degradation rebuilds, and Wave 0 GPU ABI export.
   `sah_rebuild_threshold` (default `1.35x`), `sync()` automatically rebuilds the
   TLAS and resets the baseline.
 - **GPU ABI export:** `pack_tlas_nodes()` emits stackless depth-first
-  `prisma::abi::GpuBvhNode` entries matching `examples/compute/common.wgsl`
+  `kilnray::abi::GpuBvhNode` entries matching `examples/compute/common.wgsl`
   (`count == 0` with skip offset `first` for internal nodes, `count > 0` for
   leaves). `pack_tlas_header()` sets `meta[0] == 1`. `pack_instances()` emits
-  `prisma::abi::GpuInstance` entries in leaf order.
+  `kilnray::abi::GpuInstance` entries in leaf order.
 
 ## Verification
 
@@ -50,7 +50,7 @@ Runs `build/test-accel` covering:
 - Zero-copy `Blas` wrapping (const and mutable in-place `refit()`).
 - Ray-hit parity (`t`, world position, shading normal, geometric normal,
   `trace_any`, truncated `tmax`, non-unit ray direction) vs a flattened world
-  `prisma::Mesh` (`< 1e-4`).
+  `kilnray::Mesh` (`< 1e-4`).
 - 10,000 instances sharing 1 `Mesh` (`unique_triangles == mesh.faces.size()`,
   `instanced_triangles == 10000 * mesh.faces.size()`).
 - `Reuse` -> selective `Refit` -> forced SAH degradation triggering `Rebuild`.

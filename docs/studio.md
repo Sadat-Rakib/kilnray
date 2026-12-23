@@ -1,6 +1,6 @@
-# Prisma Studio · model, edit and export
+# Kilnray Studio · model, edit and export
 
-[Espresso and measured edits](../benchmarks/espresso/README.md) · [C++ geometry](../include/prisma/geometry.hpp) · [Setup](setup.md) · [Tests](testing.md)
+[Espresso and measured edits](../benchmarks/espresso/README.md) · [C++ geometry](../include/kilnray/geometry.hpp) · [Setup](setup.md) · [Tests](testing.md)
 
 Studio is an offline command-line tool, not a cloud service or a prompt-to-mesh model.
 It couples a C++20 worker to a Python 3.9+ standard-library front end. Build the
@@ -19,16 +19,16 @@ do not overwrite files. Examples assume a little-endian host with 32-bit floats.
 ```sh
 make build/studio
 s=benchmarks/espresso/espresso.json
-./prisma validate "$s"
-./prisma inspect "$s" --time 2.5
-./prisma preview "$s" --out out/first.png
-./prisma set "$s" parts.boiler.radius 52 --out out/narrow.json
-./prisma set out/narrow.json parts.boiler.material '"enamel"' --out out/green.json
-./prisma diff "$s" out/green.json
-./prisma render out/green.json --width 1080 --spp 32 --out out/final.png
-./prisma export out/green.json --out out/model.glb
-./prisma import out/model.glb --out out/recovered.json
-./prisma diff out/green.json out/recovered.json
+./kilnray validate "$s"
+./kilnray inspect "$s" --time 2.5
+./kilnray preview "$s" --out out/first.png
+./kilnray set "$s" parts.boiler.radius 52 --out out/narrow.json
+./kilnray set out/narrow.json parts.boiler.material '"enamel"' --out out/green.json
+./kilnray diff "$s" out/green.json
+./kilnray render out/green.json --width 1080 --spp 32 --out out/final.png
+./kilnray export out/green.json --out out/model.glb
+./kilnray import out/model.glb --out out/recovered.json
+./kilnray diff out/green.json out/recovered.json
 ```
 
 The last command returns an empty `changed` array. `diff` validates both
@@ -77,8 +77,8 @@ pointer together without moving the scale. After [rendering the original](../REA
 change the Y rotation from 108 to 243 degrees:
 
 ```sh
-./prisma set examples/studio/dial.json parts.rotor.rot.1 243 --out out/turned.json
-./prisma render out/turned.json --photo examples/studio/tabletop.json \
+./kilnray set examples/studio/dial.json parts.rotor.rot.1 243 --out out/turned.json
+./kilnray render out/turned.json --photo examples/studio/tabletop.json \
   --width 512 --spp 128 --out out/turned.png
 ```
 
@@ -90,7 +90,7 @@ Focus follows the scene's camera target unless you set `focus_mm`.
 ## Keep a worker alive
 
 ```sh
-./prisma live benchmarks/espresso/espresso.json <<'JSONL'
+./kilnray live benchmarks/espresso/espresso.json <<'JSONL'
 {"set":{"materials.chrome.rough":0.19}}
 {"set":{"parts.boiler.radius":52},"time":2.5}
 {"preview":{"out":"out/live.png","workers":4}}
@@ -108,7 +108,7 @@ frame, then a summary. Close stdin to exit. For example:
 ```python
 import json, subprocess
 
-with subprocess.Popen(["./prisma", "live", "benchmarks/espresso/espresso.json"],
+with subprocess.Popen(["./kilnray", "live", "benchmarks/espresso/espresso.json"],
                       stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True) as p:
     assert json.loads(p.stdout.readline())["ok"]
     for radius in (52, 53):
@@ -131,7 +131,7 @@ with subprocess.Popen(["./prisma", "live", "benchmarks/espresso/espresso.json"],
   meshes. Repeated shapes still occupy separate world-space triangles for tracing.
 - `native_ms` measures the worker update, `update_ms` includes Python scene
   validation and worker I/O. Neither includes process launch or rendering.
-  `./prisma benchmark SCENE --width 512 --workers 4 --runs 10` measures
+  `./kilnray benchmark SCENE --width 512 --workers 4 --runs 10` measures
   warm CPU preview through PNG save, skips one warm-up and checks identical
   files. Use `--photo SETTINGS.json` to measure Photoreal. For GPU, omit
   `--workers` and use `--device gpu`; `--device auto` permits CPU fallback.
@@ -143,17 +143,17 @@ with subprocess.Popen(["./prisma", "live", "benchmarks/espresso/espresso.json"],
 
 ## Shape reference
 
-The [procedural header](../include/prisma/geometry.hpp) returns unbuilt
-`prisma::Mesh` values, with split normals at hard seams. Call `build()` once
+The [procedural header](../include/kilnray/geometry.hpp) returns unbuilt
+`kilnray::Mesh` values, with split normals at hard seams. Call `build()` once
 after assembling geometry. In C++ the length unit is up to the caller.
 
 ```cpp
-#include <prisma/geometry.hpp>
-#include <prisma/obj.hpp>
+#include <kilnray/geometry.hpp>
+#include <kilnray/obj.hpp>
 
 int main() {
-  auto tray = prisma::geometry::drilledPlate(13, 7, 9.f, 1.8f, 2.72f, 16);
-  prisma::writeObj(tray, "tray-mm.obj"); // numeric coordinates, no unit conversion
+  auto tray = kilnray::geometry::drilledPlate(13, 7, 9.f, 1.8f, 2.72f, 16);
+  kilnray::writeObj(tray, "tray-mm.obj"); // numeric coordinates, no unit conversion
 }
 ```
 
@@ -223,7 +223,7 @@ python3 -m venv build/csg-env
 . build/csg-env/bin/activate
 python3 -m pip install --only-binary=:all: -r studio/requirements-csg.txt
 make check-csg
-./prisma export benchmarks/espresso/bracket.json --out out/mount.glb
+./kilnray export benchmarks/espresso/bracket.json --out out/mount.glb
 ```
 
 See the [nested union and through-cut](../benchmarks/espresso/bracket.json).
@@ -251,7 +251,7 @@ Use [Animation](animation.md) to render motion tracks with a Photoreal shutter.
 | `import` | Restore a **Studio-exported GLB** to editable JSON. For any other model it writes a document that [imports the file](import.md). |
 | `inspect` | Counts, bounds as [min X,Y,Z, max X,Y,Z] in mm, part materials and per-part bounds. |
 
-The GLB includes the full scene recipe and pose in `extras.prismaStudio`.
+The GLB includes the full scene recipe and pose in `extras.kilnrayStudio`.
 A checksum catches stale geometry or modified metadata; it does not
 authenticate the file. Another editor may strip or invalidate the recipe.
 `import` reports the exported pose time separately. Other viewers read the
@@ -266,7 +266,7 @@ that transform; the integrator still caps each camera sample at 10.
 Both paths accept an optional render-time plume, for example:
 
 ```sh
-./prisma preview benchmarks/espresso/espresso.json --out out/vapor.png \
+./kilnray preview benchmarks/espresso/espresso.json --out out/vapor.png \
   --vapor '{"base":[-6,70,70],"height":50,"density":1.15,"seconds":4.8}'
 ```
 

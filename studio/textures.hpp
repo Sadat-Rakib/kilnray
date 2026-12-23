@@ -1,6 +1,6 @@
 #pragma once
 #include "scene.hpp"
-#include <prisma/photoreal.hpp>
+#include <kilnray/photoreal.hpp>
 #include <filesystem>
 
 namespace workbench {

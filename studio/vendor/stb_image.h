@@ -2151,7 +2151,7 @@ static void stbi__grow_buffer_unsafe(stbi__jpeg *j)
          if (c != 0) {
             j->marker = (unsigned char) c;
             j->nomore = 1;
-            b = 0; // Prisma: a scan may end early; read zeros, as libjpeg does
+            b = 0; // Kilnray: a scan may end early; read zeros, as libjpeg does
          }
       }
       j->code_buffer |= b << (24 - j->code_bits);

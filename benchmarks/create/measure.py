@@ -17,7 +17,7 @@ from cli import Session
 
 
 def command(*args):
-    p = subprocess.run([ROOT / "prisma", *map(str, args)], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([ROOT / "kilnray", *map(str, args)], cwd=ROOT, capture_output=True, text=True)
     if p.returncode:
         raise RuntimeError(p.stdout + p.stderr)
     return json.loads(p.stdout)

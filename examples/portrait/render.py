@@ -1,4 +1,4 @@
-"""Run the original Mira chart through Prisma. Standard library only."""
+"""Run the original Mira chart through Kilnray. Standard library only."""
 
 import argparse
 import gzip

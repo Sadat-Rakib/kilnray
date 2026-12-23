@@ -1,7 +1,7 @@
 #pragma once
 #include "scene.hpp"
-#include <prisma/photoreal.hpp>
-#include <prisma/radiance.hpp>
+#include <kilnray/photoreal.hpp>
+#include <kilnray/radiance.hpp>
 
 namespace workbench {
 // A clear daytime sky and its sun, from single scattering in a spherical
