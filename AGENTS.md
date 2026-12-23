@@ -31,7 +31,7 @@ Keep it short and true. When a task changes a command, folder or rule below, upd
 
 ## Branches and deploy
 
-- Work on a short branch from `main` and open a PR to `main`. Merging deploys `site/`; the library itself has no production service.
+- Work on a short branch from `main` and open a PR to `main`. `site/` is served at https://kilnray.vercel.app. The Vercel project is not linked to GitHub, so merging does not publish it: redeploy the project, whose build fetches `site/` from `main`. The library itself has no production service.
 
 ## Structure
 
@@ -41,7 +41,7 @@ Keep it short and true. When a task changes a command, folder or rule below, upd
 - `benchmarks/atelier/`: C++ product scenes, paired CPU measurements and motion controls built against the public headers.
 - `include/kilnray/`: header-only library; keep scene assets and JS out of this directory.
 - `tests/`: tests.
-- `site/`: static landing page, deployed on Vercel with `site` as the root directory. `site/renders/` holds images made with this engine.
+- `site/`: static landing page. `site/renders/` holds images made with this engine.
 
 ## Conventions
 
